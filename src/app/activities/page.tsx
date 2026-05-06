@@ -74,17 +74,6 @@ export default function ActivitiesPage() {
           );
         })}
       </div>
-
-      {/* Decorative Elements */}
-      <div className="fixed bottom-4 right-4 w-24 h-24 md:w-32 md:h-32 opacity-80 pointer-events-none">
-        <Image 
-          src="https://picsum.photos/seed/owl-cartoon/200/200" 
-          alt="owl mascot" 
-          fill 
-          className="object-contain"
-          data-ai-hint="cartoon owl"
-        />
-      </div>
     </main>
   );
 }
