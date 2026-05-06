@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "makan",
+      "description": "Anak makan sehat",
+      "imageUrl": "https://picsum.photos/seed/kid-eating/600/600",
+      "imageHint": "child eating"
+    },
+    {
+      "id": "mandi",
+      "description": "Waktunya mandi",
+      "imageUrl": "https://picsum.photos/seed/kid-bath/600/600",
+      "imageHint": "child bathing"
+    },
+    {
+      "id": "sikat-gigi",
+      "description": "Sikat gigi bersih",
+      "imageUrl": "https://picsum.photos/seed/brush-teeth/600/600",
+      "imageHint": "brushing teeth"
+    },
+    {
+      "id": "tidur",
+      "description": "Selamat tidur",
+      "imageUrl": "https://picsum.photos/seed/kid-sleeping/600/600",
+      "imageHint": "child sleeping"
+    },
+    {
+      "id": "belajar",
+      "description": "Ayo belajar",
+      "imageUrl": "https://picsum.photos/seed/kid-studying/600/600",
+      "imageHint": "child studying"
+    },
+    {
+      "id": "berpakaian",
+      "description": "Pakai baju sendiri",
+      "imageUrl": "https://picsum.photos/seed/dressing-up/600/600",
+      "imageHint": "getting dressed"
+    },
+    {
+      "id": "berdoa",
+      "description": "Waktunya berdoa",
+      "imageUrl": "https://picsum.photos/seed/kid-praying/600/600",
+      "imageHint": "child praying"
+    },
+    {
+      "id": "merapikan-mainan",
+      "description": "Merapikan mainan",
+      "imageUrl": "https://picsum.photos/seed/tidying-toys/600/600",
+      "imageHint": "tidying toys"
+    },
+    {
+      "id": "main-menu-activities",
+      "description": "Icon aktivitas harian",
+      "imageUrl": "https://picsum.photos/seed/daily-activities/800/400",
+      "imageHint": "daily routine"
+    },
+    {
+      "id": "main-menu-language",
+      "description": "Icon belajar bahasa",
+      "imageUrl": "https://picsum.photos/seed/language-learning/800/400",
+      "imageHint": "language letters"
+    }
+  ]
 }
