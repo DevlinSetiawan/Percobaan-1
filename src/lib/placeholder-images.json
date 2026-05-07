@@ -4,61 +4,61 @@
       "id": "makan",
       "description": "Anak makan sehat",
       "imageUrl": "https://picsum.photos/seed/kawaii-eat/600/600",
-      "imageHint": "kawaii eat"
+      "imageHint": "kawaii boy eating"
     },
     {
       "id": "mandi",
       "description": "Waktunya mandi",
       "imageUrl": "https://picsum.photos/seed/kawaii-bath/600/600",
-      "imageHint": "kawaii bath"
+      "imageHint": "kawaii boy taking a bath"
     },
     {
       "id": "sikat-gigi",
       "description": "Sikat gigi bersih",
       "imageUrl": "https://picsum.photos/seed/kawaii-teeth/600/600",
-      "imageHint": "kawaii teeth"
+      "imageHint": "kawaii boy brushing teeth"
     },
     {
       "id": "tidur",
       "description": "Selamat tidur",
       "imageUrl": "https://picsum.photos/seed/kawaii-sleep/600/600",
-      "imageHint": "kawaii sleep"
+      "imageHint": "kawaii boy sleeping in bed"
     },
     {
       "id": "belajar",
       "description": "Ayo belajar",
       "imageUrl": "https://picsum.photos/seed/kawaii-study/600/600",
-      "imageHint": "kawaii study"
+      "imageHint": "kawaii boy studying"
     },
     {
       "id": "berpakaian",
       "description": "Pakai baju sendiri",
       "imageUrl": "https://picsum.photos/seed/kawaii-dress/600/600",
-      "imageHint": "kawaii dressing"
+      "imageHint": "kawaii boy getting dressed"
     },
     {
       "id": "berdoa",
       "description": "Waktunya berdoa",
       "imageUrl": "https://picsum.photos/seed/kawaii-pray/600/600",
-      "imageHint": "kawaii pray"
+      "imageHint": "kawaii boy praying"
     },
     {
       "id": "merapikan-mainan",
       "description": "Merapikan mainan",
       "imageUrl": "https://picsum.photos/seed/kawaii-toys/600/600",
-      "imageHint": "kawaii toys"
+      "imageHint": "kawaii boy cleaning toys"
     },
     {
-      "id": "main-menu-activities",
-      "description": "Icon aktivitas harian",
-      "imageUrl": "https://picsum.photos/seed/daily-routine-kids/800/400",
-      "imageHint": "kids routine"
+      "id": "mascot-koala",
+      "description": "Maskot Koala",
+      "imageUrl": "https://picsum.photos/seed/kawaii-koala/200/200",
+      "imageHint": "kawaii koala mascot"
     },
     {
-      "id": "main-menu-language",
-      "description": "Icon belajar bahasa",
-      "imageUrl": "https://picsum.photos/seed/alphabet-kids/800/400",
-      "imageHint": "alphabet cartoon"
+      "id": "mascot-owl",
+      "description": "Maskot Burung Hantu",
+      "imageUrl": "https://picsum.photos/seed/kawaii-owl/200/200",
+      "imageHint": "kawaii owl mascot"
     }
   ]
 }

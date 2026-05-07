@@ -6,73 +6,81 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const BORDER_COLORS = [
-  'border-orange-400',
-  'border-sky-400',
-  'border-emerald-400',
-  'border-indigo-400',
-  'border-rose-400',
-  'border-teal-400',
-  'border-amber-400',
-  'border-orange-500',
+const COLORS = [
+  'bg-[#F8B400]', // Yellow
+  'bg-[#5FB1E8]', // Sky Blue
+  'bg-[#7ED321]', // Green
+  'bg-[#D0021B]', // Red
+  'bg-[#F5A623]', // Orange
+  'bg-[#BD10E0]', // Purple
+  'bg-[#50E3C2]', // Teal
+  'bg-[#4A90E2]', // Blue
 ];
 
 export default function ActivitiesPage() {
+  const owlMascot = PlaceHolderImages.find(img => img.id === 'mascot-owl');
+
   return (
-    <main className="min-h-screen bg-[#BDE0FE] p-4 flex flex-col items-center">
+    <main className="min-h-screen p-4 flex flex-col items-center relative">
+      <div className="bg-pattern" />
+      
       {/* Header */}
-      <header className="w-full max-w-5xl flex items-center justify-between mb-6">
+      <header className="w-full max-w-4xl flex items-center justify-between mb-8">
         <Link href="/">
-          <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-white border-4 border-sky-400 shadow-lg hover:scale-105 transition-transform group">
-            <Home className="w-10 h-10 text-sky-500 group-hover:text-sky-600" />
+          <Button variant="primary" size="icon" className="w-14 h-14 rounded-full bg-white border-4 border-primary shadow-lg hover:scale-110">
+            <Home className="w-8 h-8 text-primary" />
           </Button>
         </Link>
-        <h1 className="text-4xl md:text-5xl font-black text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.3)] tracking-tight text-center flex-grow uppercase">
-          <span className="text-rose-500">A</span>
-          <span className="text-orange-500">K</span>
-          <span className="text-yellow-500">T</span>
-          <span className="text-green-500">I</span>
-          <span className="text-blue-500">V</span>
-          <span className="text-indigo-500">I</span>
-          <span className="text-purple-500">T</span>
-          <span className="text-rose-500">A</span>
-          <span className="text-orange-500">S</span>
+        <h1 className="text-3xl md:text-5xl font-black text-white drop-shadow-[0_3px_0px_rgba(200,50,50,0.8)] uppercase tracking-tighter text-center">
+          <span className="text-[#FF5C5C]">A</span>
+          <span className="text-[#FFAE42]">K</span>
+          <span className="text-[#FFD700]">T</span>
+          <span className="text-[#4CD137]">I</span>
+          <span className="text-[#487EB0]">V</span>
+          <span className="text-[#4BCFFA]">I</span>
+          <span className="text-[#A29BFE]">T</span>
+          <span className="text-[#FF5C5C]">A</span>
+          <span className="text-[#FFAE42]">S</span>
           {' '}
-          <span className="text-emerald-500">H</span>
-          <span className="text-sky-500">A</span>
-          <span className="text-amber-500">R</span>
-          <span className="text-indigo-500">I</span>
-          <span className="text-rose-500">A</span>
-          <span className="text-orange-500">N</span>
+          <span className="text-white">HARIAN</span>
         </h1>
-        <div className="w-16 h-16 invisible" /> {/* Spacer for centering */}
+        <div className="w-14" /> {/* Spacer */}
       </header>
 
       {/* Activities Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10 w-full max-w-5xl px-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl px-2">
         {ACTIVITIES.map((activity, index) => {
           const img = PlaceHolderImages.find(p => p.id === activity.image_path);
-          const borderColor = BORDER_COLORS[index % BORDER_COLORS.length];
+          const colorClass = COLORS[index % COLORS.length];
           
           return (
-            <Link key={activity.id} href={`/activities/${activity.id}`} className="group flex flex-col items-center">
-              <div className={`bg-white rounded-[2rem] p-3 shadow-xl transition-all group-hover:scale-105 group-active:scale-95 border-[6px] ${borderColor} aspect-square w-full relative`}>
-                <div className="relative w-full h-full">
+            <Link key={activity.id} href={`/activities/${activity.id}`} className="group">
+              <div className={`${colorClass} rounded-[2rem] p-3 border-[4px] border-white shadow-lg transition-transform hover:scale-105 active:scale-95 aspect-square relative`}>
+                <div className="bg-white/90 rounded-2xl w-full h-full p-2 relative">
                   <Image 
                     src={img?.imageUrl || ""} 
                     alt={activity.title} 
                     fill 
-                    className="object-contain rounded-2xl p-1"
-                    data-ai-hint={img?.imageHint}
+                    className="object-contain p-1"
                   />
                 </div>
               </div>
-              <span className="mt-4 font-black text-slate-700 text-xl md:text-2xl uppercase tracking-tighter drop-shadow-sm text-center">
+              <p className="mt-2 font-black text-slate-800 text-lg uppercase text-center tracking-tighter">
                 {activity.title}
-              </span>
+              </p>
             </Link>
           );
         })}
+      </div>
+
+      {/* Mascot at bottom right */}
+      <div className="fixed bottom-4 right-4 w-24 h-24">
+        <Image 
+          src={owlMascot?.imageUrl || ""} 
+          alt="Owl Mascot" 
+          fill 
+          className="object-contain"
+        />
       </div>
     </main>
   );

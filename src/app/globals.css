@@ -5,16 +5,16 @@
 
 @layer base {
   :root {
-    --background: 197 71% 73%; /* #87CEEB - Soft Sky Blue */
+    --background: 197 71% 73%; /* #BDE0FE */
     --foreground: 200 50% 10%;
     --card: 0 0% 100%;
     --card-foreground: 200 50% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 200 50% 10%;
-    --primary: 45 87% 62%; /* #F2C94C - Warm Yellow */
-    --primary-foreground: 45 87% 10%;
-    --secondary: 28 87% 62%; /* #F2994A - Playful Orange */
-    --secondary-foreground: 28 87% 98%;
+    --primary: 199 89% 48%; /* #00AEEF - Blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 28 87% 62%; /* #F2994A - Orange */
+    --secondary-foreground: 0 0% 100%;
     --muted: 197 20% 90%;
     --muted-foreground: 197 20% 40%;
     --accent: 45 87% 90%;
@@ -23,40 +23,25 @@
     --destructive-foreground: 0 0% 98%;
     --border: 197 30% 85%;
     --input: 197 30% 85%;
-    --ring: 45 87% 62%;
-    --radius: 1.5rem;
-  }
-  .dark {
-    --background: 197 50% 10%;
-    --foreground: 197 71% 73%;
-    --card: 197 50% 15%;
-    --card-foreground: 197 71% 73%;
-    --popover: 197 50% 15%;
-    --popover-foreground: 197 71% 73%;
-    --primary: 45 87% 62%;
-    --primary-foreground: 45 87% 10%;
-    --secondary: 28 87% 62%;
-    --secondary-foreground: 28 87% 10%;
-    --muted: 197 50% 20%;
-    --muted-foreground: 197 50% 70%;
-    --accent: 45 87% 30%;
-    --accent-foreground: 45 87% 90%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 197 50% 25%;
-    --input: 197 50% 25%;
-    --ring: 45 87% 62%;
+    --ring: 199 89% 48%;
+    --radius: 2rem;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-[#BDE0FE] text-foreground font-body overflow-x-hidden;
+    background-image: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 20%),
+                      radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 20%),
+                      radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.2) 0%, transparent 20%);
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-headline;
-  }
+}
+
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10L12 8L14 10L12 12Z' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%23ffffff'/%3E%3Cpath d='M80 20Q85 15 90 20Q95 25 90 30Q85 35 80 30Q75 25 80 20Z' fill='%23ffffff'/%3E%3C/svg%3E");
 }

@@ -42,15 +42,15 @@ export default function AudioPlayerButton({ title }: AudioPlayerButtonProps) {
   return (
     <Button
       onClick={handlePlayAudio}
-      variant="secondary"
+      variant="ghost"
       size="icon"
-      className="w-16 h-16 rounded-full shadow-lg transition-all hover:scale-110 active:scale-95"
+      className="w-12 h-12 rounded-full hover:bg-slate-100 transition-all active:scale-90"
       disabled={isLoading}
     >
       {isLoading ? (
-        <Loader2 className="w-8 h-8 animate-spin text-white" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       ) : (
-        <Volume2 className={`w-8 h-8 text-white ${isPlaying ? 'animate-pulse' : ''}`} />
+        <Volume2 className={`w-8 h-8 text-primary ${isPlaying ? 'animate-pulse' : ''}`} />
       )}
     </Button>
   );
