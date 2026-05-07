@@ -27,18 +27,26 @@ export default function ActivitiesPage() {
             <Home className="w-10 h-10 text-primary" />
           </Button>
         </Link>
-        <h1 className="text-4xl md:text-6xl font-black drop-shadow-[0_4px_0px_rgba(0,0,0,0.1)] uppercase tracking-tighter text-center flex gap-1">
-          <span className="text-[#FF5C5C]">A</span>
-          <span className="text-[#FFAE42]">K</span>
-          <span className="text-[#FFD700]">T</span>
-          <span className="text-[#4CD137]">I</span>
-          <span className="text-[#487EB0]">V</span>
-          <span className="text-[#4BCFFA]">I</span>
-          <span className="text-[#A29BFE]">T</span>
-          <span className="text-[#FF5C5C]">A</span>
-          <span className="text-[#FFAE42]">S</span>
-          {' '}
-          <span className="text-white ml-2">HARIAN</span>
+        <h1 className="text-4xl md:text-6xl font-black drop-shadow-[0_4px_0px_rgba(0,0,0,0.1)] uppercase tracking-tighter text-center flex flex-wrap justify-center items-center gap-x-1">
+          <div className="flex gap-1">
+            <span className="text-[#FF5C5C]">A</span>
+            <span className="text-[#FFAE42]">K</span>
+            <span className="text-[#FFD700]">T</span>
+            <span className="text-[#4CD137]">I</span>
+            <span className="text-[#487EB0]">V</span>
+            <span className="text-[#4BCFFA]">I</span>
+            <span className="text-[#A29BFE]">T</span>
+            <span className="text-[#FF5C5C]">A</span>
+            <span className="text-[#FFAE42]">S</span>
+          </div>
+          <div className="flex gap-1 ml-4">
+            <span className="text-[#FFD700]">H</span>
+            <span className="text-[#4CD137]">A</span>
+            <span className="text-[#487EB0]">R</span>
+            <span className="text-[#4BCFFA]">I</span>
+            <span className="text-[#A29BFE]">A</span>
+            <span className="text-[#FF5C5C]">N</span>
+          </div>
         </h1>
         <div className="w-16" /> {/* Spacer */}
       </header>
@@ -51,13 +59,13 @@ export default function ActivitiesPage() {
           return (
             <Link key={activity.id} href={`/activities/${activity.id}`} className="group">
               <div className={`${colorClass} rounded-[2.5rem] p-4 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.1)] transition-all hover:scale-105 active:scale-95 aspect-square relative`}>
-                <div className="bg-white rounded-2xl w-full h-full p-2 relative border-4 border-black/5 flex items-center justify-center">
-                  <div className="w-full h-full bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 flex items-center justify-center">
-                    <span className="text-slate-300 font-bold text-xs uppercase">FOTO</span>
+                <div className="bg-white rounded-2xl w-full h-full p-2 relative border-4 border-black/5 flex items-center justify-center overflow-hidden">
+                  <div className="w-full h-full bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 flex items-center justify-center floating">
+                    <span className="text-slate-300 font-black text-xl uppercase tracking-widest">FOTO</span>
                   </div>
                 </div>
               </div>
-              <p className="mt-3 font-black text-slate-800 text-xl uppercase text-center tracking-tight text-kids-shadow">
+              <p className="mt-3 font-black text-slate-800 text-2xl uppercase text-center tracking-tight text-kids-shadow">
                 {activity.title}
               </p>
             </Link>
