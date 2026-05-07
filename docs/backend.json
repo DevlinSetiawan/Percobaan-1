@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "ActivityDaily": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ActivityDaily",
+      "type": "object",
+      "description": "Represents a single daily activity for children, including its title, associated image, and audio content.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ActivityDaily entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title or name of the daily activity (e.g., 'Makan', 'Mandi')."
+        },
+        "imagePath": {
+          "type": "string",
+          "description": "The path or URL to the image file representing the activity."
+        },
+        "audioPath": {
+          "type": "string",
+          "description": "The path or URL to the audio file (e.g., sound narration) for the activity."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "imagePath",
+        "audioPath"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/activities_daily/{activityDailyId}",
+        "definition": {
+          "entityName": "ActivityDaily",
+          "schema": {
+            "$ref": "#/backend/entities/ActivityDaily"
+          },
+          "description": "Stores individual daily activity records. Each document represents an activity with its title, image, and audio paths, intended for public read access. The 'id' field within the document should match the Firestore document ID for consistency and explicit identification.",
+          "params": [
+            {
+              "name": "activityDailyId",
+              "description": "The unique identifier for a specific daily activity."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The application 'Anak Pintar' primarily focuses on displaying a curated list of daily activities with associated images and audio. Based on the requirements, the 'ActivityDaily' entity represents static, publicly accessible content. Therefore, a single top-level collection, `/activities_daily`, is recommended. Each document within this collection will correspond to an 'ActivityDaily' record.\n\nThis structure achieves **Authorization Independence** by making all 'ActivityDaily' documents directly accessible for reading without any dependency on parent documents or complex authorization checks. The security posture is homogeneous across the entire collection: public read access. If write access is required (e.g., for administrative purposes to add/update activities), it would be controlled by a separate, independent authorization mechanism (e.g., checking if `request.auth.uid` exists in an `/roles_admin/{uid}` collection) without requiring a `get()` call on the activity document itself or its hypothetical parent. This prevents breaking atomic operations and simplifies rule debugging.\n\nThis design supports **QAPs (Queries Are Not Filters)** because all documents in the `/activities_daily` collection are intended to be publicly readable. A simple Firestore security rule like `allow read: true;` on this collection will enable any client to `list` (query) all available daily activities efficiently. The rules do not filter results; instead, they explicitly grant access to the entire set of documents, ensuring that client queries retrieve all requested data without unexpected server-side filtering."
+  }
+}

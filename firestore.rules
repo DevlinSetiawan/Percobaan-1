@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * Anak Pintar: Security Rules Overview
+     * 
+     * Core Philosophy:
+     * This ruleset implements a public-content model. The application acts as a repository 
+     * for educational materials (ActivityDaily) designed to be consumed by any user, 
+     * including unauthenticated/anonymous users.
+     * 
+     * Data Structure:
+     * Content is organized into a flat, top-level collection: `/activities_daily`. 
+     * This allows for efficient querying and listing of all available educational content.
+     * 
+     * Key Security Decisions:
+     * 1. Public Read: All activity records are globally readable to support the app's 
+     *    primary function of displaying educational content to children.
+     * 2. Protected Writes: Currently, the data model for 'ActivityDaily' does not include 
+     *    ownership fields (e.g., authorId). Consequently, all write operations 
+     *    (create, update, delete) are locked down by default to prevent unauthorized modification.
+     * 3. Relational Integrity: When content creation is enabled, rules ensure that the 
+     *    internal 'id' field of a document must match its Firestore document ID.
+     */
+
+    // --- HELPER FUNCTIONS ---
+
+    /**
+     * @description Checks if the user is authenticated with any provider.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the user's UID matches the provided userId.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the user is the owner of an existing document.
+     * Used for update and delete operations.
+     */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    /**
+     * @description Verifies that the internal 'id' field matches the document ID.
+     */
+    function matchesPathId(docId) {
+      return request.resource.data.id == docId;
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Stores individual daily activity records for public consumption.
+     * @path /activities_daily/{activityDailyId}
+     * @allow Unauthenticated user (get) or (list) any activity document.
+     * @deny Any user (create), (update), or (delete) a document.
+     * @principle Public read access for content, strict administrative control for modifications.
+     */
+    match /activities_daily/{activityDailyId} {
+      // Public Read Access: Intended for static, publicly accessible educational content.
+      allow get, list: if true;
+
+      // CRITICAL: Cannot implement owner-only writes. The 'ActivityDaily' entity is missing an 'ownerId' or 'authorId' field.
+      // In Prototyping Mode, we maintain security by denying writes until an administrative or ownership model is defined.
+      // If administrative writes are needed, ensure the 'id' consistency check is used: matchesPathId(activityDailyId).
+      allow create, update, delete: if false; // TODO: Add administrative role check or ownership field validation once the schema is updated.
+    }
+
+    // --- GLOBAL DENY ---
+    // Explicitly deny access to any other collections not defined above.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
