@@ -32,10 +32,13 @@
   body {
     @apply text-foreground font-body overflow-x-hidden;
     background-color: #D0EFFF; /* Warna dasar biru muda */
+    /* Pola awan sedeng (medium) menggunakan radial-gradient berlapis */
     background-image: 
-      radial-gradient(circle at 10% 20%, rgba(255,255,255,0.3) 2%, transparent 3%),
-      radial-gradient(circle at 80% 50%, rgba(255,255,255,0.4) 3%, transparent 4%);
-    background-size: 100px 100px;
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.4) 5%, transparent 15%),
+      radial-gradient(circle at 70% 10%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.3) 8%, transparent 20%),
+      radial-gradient(circle at 50% 80%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.4) 6%, transparent 18%),
+      radial-gradient(circle at 90% 60%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.3) 7%, transparent 16%);
+    background-size: 400px 400px;
     position: relative;
     min-height: 100vh;
     margin: 0;
@@ -49,25 +52,33 @@
   pointer-events: none;
 }
 
-/* Elemen Bintang Warna-warni */
+/* Elemen Bintang Gede & Warna-warni Acak */
 .bg-pattern::before {
-  content: '★ ★ ★';
+  content: '★';
   color: #FFD700; /* Kuning */
   position: absolute;
-  top: 15%; left: 5%;
-  font-size: 24px;
-  opacity: 0.6;
-  text-shadow: 100px 200px 0 #FF80AB, 500px 50px 0 #7ED321, 800px 300px 0 #5FB1E8;
+  top: 10%; left: 15%;
+  font-size: 48px; /* Lebih Gede */
+  opacity: 0.7;
+  text-shadow: 
+    300px 150px 0 #FF80AB,   /* Pink */
+    600px 400px 0 #7ED321,   /* Hijau */
+    900px 100px 0 #BD10E0,   /* Ungu */
+    1200px 500px 0 #5FB1E8,  /* Biru */
+    150px 600px 0 #F5A623;   /* Oranye */
 }
 
 .bg-pattern::after {
-  content: '★ ★';
-  color: #FF80AB; /* Pink */
+  content: '★';
+  color: #FFFFFF; /* Putih */
   position: absolute;
-  top: 40%; right: 8%;
-  font-size: 20px;
-  opacity: 0.6;
-  text-shadow: -200px 150px 0 #FFD700, -600px 200px 0 #BD10E0, -400px -100px 0 #F5A623;
+  top: 30%; right: 20%;
+  font-size: 32px;
+  opacity: 0.5;
+  text-shadow: 
+    -400px 200px 0 #FFD700, 
+    -800px -100px 0 #FF80AB, 
+    -200px 500px 0 #7ED321;
 }
 
 .text-kids-shadow {
