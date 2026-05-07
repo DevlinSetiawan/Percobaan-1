@@ -3,62 +3,50 @@
     {
       "id": "makan",
       "description": "Anak makan sehat",
-      "imageUrl": "https://picsum.photos/seed/kawaii-eat/600/600",
-      "imageHint": "kawaii boy eating"
+      "imageUrl": "",
+      "imageHint": ""
     },
     {
       "id": "mandi",
       "description": "Waktunya mandi",
-      "imageUrl": "https://picsum.photos/seed/kawaii-bath/600/600",
-      "imageHint": "kawaii boy taking a bath"
+      "imageUrl": "",
+      "imageHint": ""
     },
     {
       "id": "sikat-gigi",
       "description": "Sikat gigi bersih",
-      "imageUrl": "https://picsum.photos/seed/kawaii-teeth/600/600",
-      "imageHint": "kawaii boy brushing teeth"
+      "imageUrl": "",
+      "imageHint": ""
     },
     {
       "id": "tidur",
       "description": "Selamat tidur",
-      "imageUrl": "https://picsum.photos/seed/kawaii-sleep/600/600",
-      "imageHint": "kawaii boy sleeping in bed"
+      "imageUrl": "",
+      "imageHint": ""
     },
     {
       "id": "belajar",
       "description": "Ayo belajar",
-      "imageUrl": "https://picsum.photos/seed/kawaii-study/600/600",
-      "imageHint": "kawaii boy studying"
+      "imageUrl": "",
+      "imageHint": ""
     },
     {
       "id": "berpakaian",
       "description": "Pakai baju sendiri",
-      "imageUrl": "https://picsum.photos/seed/kawaii-dress/600/600",
-      "imageHint": "kawaii boy getting dressed"
+      "imageUrl": "",
+      "imageHint": ""
     },
     {
       "id": "berdoa",
       "description": "Waktunya berdoa",
-      "imageUrl": "https://picsum.photos/seed/kawaii-pray/600/600",
-      "imageHint": "kawaii boy praying"
+      "imageUrl": "",
+      "imageHint": ""
     },
     {
       "id": "merapikan-mainan",
       "description": "Merapikan mainan",
-      "imageUrl": "https://picsum.photos/seed/kawaii-toys/600/600",
-      "imageHint": "kawaii boy cleaning toys"
-    },
-    {
-      "id": "mascot-koala",
-      "description": "Maskot Koala",
-      "imageUrl": "https://picsum.photos/seed/kawaii-koala/200/200",
-      "imageHint": "kawaii koala mascot"
-    },
-    {
-      "id": "mascot-owl",
-      "description": "Maskot Burung Hantu",
-      "imageUrl": "https://picsum.photos/seed/kawaii-owl/200/200",
-      "imageHint": "kawaii owl mascot"
+      "imageUrl": "",
+      "imageHint": ""
     }
   ]
 }

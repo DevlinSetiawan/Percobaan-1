@@ -1,9 +1,7 @@
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getActivityById, getNextActivity, getPreviousActivity } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AudioPlayerButton from '@/components/AudioPlayerButton';
@@ -20,7 +18,6 @@ export default async function ActivityDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const img = PlaceHolderImages.find(p => p.id === activity.image_path);
   const next = getNextActivity(id);
   const prev = getPreviousActivity(id);
 
@@ -33,29 +30,27 @@ export default async function ActivityDetailPage({ params }: PageProps) {
         <div className="bg-white rounded-[2rem] p-3 pr-8 border-[5px] border-[#5FB1E8] shadow-xl flex items-center gap-4 transition-transform hover:scale-105">
           <AudioPlayerButton title={activity.title} />
           <div className="text-left">
-            <span className="block font-bold text-slate-800 text-2xl leading-none uppercase tracking-tight">{activity.title}</span>
+            <span className="block font-black text-slate-800 text-2xl leading-none uppercase tracking-tight">{activity.title}</span>
             <span className="text-sm font-medium text-slate-400">Tekan untuk suara</span>
           </div>
         </div>
       </div>
 
-      {/* Central Illustration */}
+      {/* Central Illustration Placeholder */}
       <div className="relative flex-grow flex items-center justify-center w-full max-w-lg my-6">
         <div className="absolute inset-0 bg-white/50 rounded-full blur-[100px] scale-110" />
-        <div className="relative w-full aspect-square z-10 floating">
-          <Image
-            src={img?.imageUrl || ""}
-            alt={activity.title}
-            fill
-            priority
-            className="object-contain drop-shadow-2xl p-8"
-          />
+        <div className="relative w-full aspect-square z-10 floating flex items-center justify-center">
+          <div className="bg-white rounded-[4rem] p-8 w-full h-full border-[8px] border-white shadow-2xl flex items-center justify-center">
+             <div className="w-full h-full bg-slate-50 rounded-[3rem] border-8 border-dashed border-slate-200 flex items-center justify-center">
+                <span className="text-slate-300 font-black text-4xl uppercase tracking-widest">FOTO AKTIVITAS</span>
+             </div>
+          </div>
         </div>
       </div>
 
       {/* Bottom Title */}
       <div className="mb-10">
-        <h1 className="text-7xl md:text-8xl font-black text-slate-800 tracking-tighter uppercase text-kids-outline">
+        <h1 className="text-7xl md:text-8xl font-black text-slate-800 tracking-tighter uppercase text-kids-outline text-center">
           {activity.title}
         </h1>
       </div>

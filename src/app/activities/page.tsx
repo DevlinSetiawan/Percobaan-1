@@ -1,8 +1,6 @@
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { ACTIVITIES } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -23,9 +21,9 @@ export default function ActivitiesPage() {
       <div className="bg-pattern" />
       
       {/* Header */}
-      <header className="w-full max-w-4xl flex items-center justify-between mb-8">
+      <header className="w-full max-w-4xl flex items-center justify-between mb-8 mt-4">
         <Link href="/">
-          <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-white border-4 border-primary shadow-lg hover:scale-110">
+          <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-white border-4 border-primary shadow-lg hover:scale-110 active:scale-90 transition-all">
             <Home className="w-10 h-10 text-primary" />
           </Button>
         </Link>
@@ -46,24 +44,20 @@ export default function ActivitiesPage() {
       </header>
 
       {/* Activities Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-4xl px-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-4xl px-2 mb-10">
         {ACTIVITIES.map((activity, index) => {
-          const img = PlaceHolderImages.find(p => p.id === activity.image_path);
           const colorClass = COLORS[index % COLORS.length];
           
           return (
             <Link key={activity.id} href={`/activities/${activity.id}`} className="group">
-              <div className={`${colorClass} rounded-[2.5rem] p-4 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.1)] transition-transform hover:scale-105 active:scale-95 aspect-square relative`}>
-                <div className="bg-white rounded-2xl w-full h-full p-2 relative border-4 border-black/5">
-                  <Image 
-                    src={img?.imageUrl || ""} 
-                    alt={activity.title} 
-                    fill 
-                    className="object-contain p-2"
-                  />
+              <div className={`${colorClass} rounded-[2.5rem] p-4 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.1)] transition-all hover:scale-105 active:scale-95 aspect-square relative`}>
+                <div className="bg-white rounded-2xl w-full h-full p-2 relative border-4 border-black/5 flex items-center justify-center">
+                  <div className="w-full h-full bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 flex items-center justify-center">
+                    <span className="text-slate-300 font-bold text-xs uppercase">FOTO</span>
+                  </div>
                 </div>
               </div>
-              <p className="mt-3 font-bold text-slate-800 text-xl uppercase text-center tracking-tight text-kids-shadow">
+              <p className="mt-3 font-black text-slate-800 text-xl uppercase text-center tracking-tight text-kids-shadow">
                 {activity.title}
               </p>
             </Link>
