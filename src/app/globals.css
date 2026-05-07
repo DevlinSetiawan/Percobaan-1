@@ -30,8 +30,15 @@
 
 @layer base {
   body {
-    @apply bg-[#BDE0FE] text-foreground font-body overflow-x-hidden;
-    background-image: linear-gradient(135deg, #BDE0FE 0%, #D0EFFF 100%);
+    @apply text-foreground font-body overflow-x-hidden;
+    background-color: #D0EFFF; /* Warna dasar biru muda */
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(255,255,255,0.3) 2%, transparent 3%),
+      radial-gradient(circle at 80% 50%, rgba(255,255,255,0.4) 3%, transparent 4%);
+    background-size: 100px 100px;
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
   }
 }
 
@@ -40,22 +47,40 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.8;
-  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 10l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z' fill='%23ffffff' opacity='0.4'/%3E%3Ccircle cx='150' cy='30' r='3' fill='%23ffffff' opacity='0.3'/%3E%3Cpath d='M80 80c-5 0-9 4-9 9 0 1 0 1 0 2-3 1-5 4-5 7s2 6 5 7h18c3 0 5-3 5-7s-2-6-5-7c0-1 0-1 0-2 0-5-4-9-9-9z' fill='%23ffffff' opacity='0.25'/%3E%3Cpath d='M120 150l1.5 3h3l-2.5 2 1 3-3-1.5-3 1.5 1-3-2.5-2h3z' fill='%23ffffff' opacity='0.3'/%3E%3Ccircle cx='40' cy='160' r='2' fill='%23ffffff' opacity='0.2'/%3E%3Cpath d='M170 120c-3 0-6 2-6 5 0 1 0 1 0 1-2 1-3 3-3 5s1 4 3 5h12c2 0 3-2 3-5s-1-4-3-5c0 0 0 0 0-1 0-3-3-5-6-5z' fill='%23ffffff' opacity='0.2'/%3E%3C/svg%3E");
-  background-repeat: repeat;
+}
+
+/* Elemen Bintang Warna-warni */
+.bg-pattern::before {
+  content: '★ ★ ★';
+  color: #FFD700; /* Kuning */
+  position: absolute;
+  top: 15%; left: 5%;
+  font-size: 24px;
+  opacity: 0.6;
+  text-shadow: 100px 200px 0 #FF80AB, 500px 50px 0 #7ED321, 800px 300px 0 #5FB1E8;
+}
+
+.bg-pattern::after {
+  content: '★ ★';
+  color: #FF80AB; /* Pink */
+  position: absolute;
+  top: 40%; right: 8%;
+  font-size: 20px;
+  opacity: 0.6;
+  text-shadow: -200px 150px 0 #FFD700, -600px 200px 0 #BD10E0, -400px -100px 0 #F5A623;
 }
 
 .text-kids-shadow {
-  text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+  text-shadow: 4px 4px 0px rgba(0,0,0,0.1);
 }
 
 .text-kids-outline {
   text-shadow: 
-    -2px -2px 0 #fff,  
-     2px -2px 0 #fff,
-    -2px  2px 0 #fff,
-     2px  2px 0 #fff,
-     4px  4px 0px rgba(0,0,0,0.1);
+    -3px -3px 0 #fff,  
+     3px -3px 0 #fff,
+    -3px  3px 0 #fff,
+     3px  3px 0 #fff,
+     5px  5px 0px rgba(0,0,0,0.15);
 }
 
 .floating {
