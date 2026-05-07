@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Home, Sparkles } from 'lucide-react';
+import { Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ACTIVITIES } from '@/lib/data';
 
@@ -23,13 +23,14 @@ export default function ActivitiesPage() {
       <div className="star-bg" />
       
       {/* Header */}
-      <header className="w-full max-w-5xl flex items-center justify-between mb-8 mt-4 px-2 z-10">
+      <header className="w-full max-w-5xl flex flex-col md:flex-row items-center justify-between mb-8 mt-4 px-2 z-10 gap-6">
         <Link href="/">
           <Button variant="outline" size="icon" className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-white border-[6px] border-primary shadow-[0_6px_0px_rgba(0,0,0,0.1)] hover:scale-110 active:scale-90 transition-all">
             <Home className="w-8 h-8 md:w-10 md:h-10 text-primary" />
           </Button>
         </Link>
-        <h1 className="text-3xl md:text-6xl font-black drop-shadow-[0_4px_0px_rgba(0,0,0,0.1)] uppercase tracking-tighter text-center flex flex-wrap justify-center items-center gap-x-1 md:gap-x-2">
+        
+        <h1 className="text-4xl md:text-7xl font-black drop-shadow-[0_4px_0px_rgba(0,0,0,0.1)] uppercase tracking-tighter text-center flex flex-col md:flex-row justify-center items-center gap-y-2 md:gap-x-12">
           <div className="flex gap-1">
             <span className="text-[#FF5C5C] text-kids-outline">A</span>
             <span className="text-[#FFAE42] text-kids-outline">K</span>
@@ -50,7 +51,8 @@ export default function ActivitiesPage() {
             <span className="text-[#FF5C5C] text-kids-outline">N</span>
           </div>
         </h1>
-        <div className="w-14 md:w-16" /> {/* Spacer */}
+        
+        <div className="w-14 md:w-16 hidden md:block" /> {/* Spacer for centering on desktop */}
       </header>
 
       {/* Activities Grid */}
