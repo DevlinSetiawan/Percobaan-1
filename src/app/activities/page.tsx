@@ -18,8 +18,6 @@ const COLORS = [
 ];
 
 export default function ActivitiesPage() {
-  const owlMascot = PlaceHolderImages.find(img => img.id === 'mascot-owl');
-
   return (
     <main className="min-h-screen p-4 flex flex-col items-center relative">
       <div className="bg-pattern" />
@@ -27,7 +25,7 @@ export default function ActivitiesPage() {
       {/* Header */}
       <header className="w-full max-w-4xl flex items-center justify-between mb-8">
         <Link href="/">
-          <Button variant="primary" size="icon" className="w-14 h-14 rounded-full bg-white border-4 border-primary shadow-lg hover:scale-110">
+          <Button variant="outline" size="icon" className="w-14 h-14 rounded-full bg-white border-4 border-primary shadow-lg hover:scale-110">
             <Home className="w-8 h-8 text-primary" />
           </Button>
         </Link>
@@ -71,16 +69,6 @@ export default function ActivitiesPage() {
             </Link>
           );
         })}
-      </div>
-
-      {/* Mascot at bottom right */}
-      <div className="fixed bottom-4 right-4 w-24 h-24">
-        <Image 
-          src={owlMascot?.imageUrl || ""} 
-          alt="Owl Mascot" 
-          fill 
-          className="object-contain"
-        />
       </div>
     </main>
   );
