@@ -6,17 +6,17 @@
 @layer base {
   :root {
     --background: 197 71% 73%; /* #BDE0FE - Pastel Blue */
-    --foreground: 200 50% 10%;
+    --foreground: 222 47% 11%; /* Darker Navy for better contrast */
     --card: 0 0% 100%;
-    --card-foreground: 200 50% 10%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 200 50% 10%;
+    --popover-foreground: 222 47% 11%;
     --primary: 199 89% 48%; /* #00AEEF - Blue */
     --primary-foreground: 0 0% 100%;
     --secondary: 28 87% 62%; /* #F2994A - Orange */
     --secondary-foreground: 0 0% 100%;
     --muted: 197 20% 90%;
-    --muted-foreground: 197 20% 40%;
+    --muted-foreground: 197 20% 30%; /* Darkened */
     --accent: 45 87% 90%;
     --accent-foreground: 45 87% 20%;
     --destructive: 0 84.2% 60.2%;
@@ -51,15 +51,16 @@
   color: #FFD700; /* Kuning */
   position: absolute;
   top: 10%; left: 15%;
-  font-size: 54px; /* Lebih Gede */
-  opacity: 0.7;
+  font-size: 80px; /* Lebih Gede */
+  opacity: 0.8;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
   text-shadow: 
-    350px 180px 0 #FF80AB,   /* Pink */
-    700px 450px 0 #7ED321,   /* Hijau */
-    950px 120px 0 #BD10E0,   /* Ungu */
-    1300px 550px 0 #5FB1E8,  /* Biru */
-    200px 650px 0 #F5A623,   /* Oranye */
-    1100px 800px 0 #FFD700;  /* Kuning lagi */
+    350px 180px 0 #FF5252,   /* Red */
+    700px 450px 0 #4CAF50,   /* Green */
+    950px 120px 0 #9C27B0,   /* Purple */
+    1300px 550px 0 #2196F3,  /* Blue */
+    200px 650px 0 #FF9800,   /* Orange */
+    1100px 800px 0 #FFEB3B;  /* Yellow */
 }
 
 .bg-pattern::after {
@@ -67,17 +68,17 @@
   color: #FFFFFF; /* Putih */
   position: absolute;
   top: 35%; right: 25%;
-  font-size: 38px;
-  opacity: 0.5;
+  font-size: 50px;
+  opacity: 0.6;
   text-shadow: 
     -450px 250px 0 #FFD700, 
-    -850px -150px 0 #FF80AB, 
-    -250px 550px 0 #7ED321,
-    -1000px 300px 0 #BD10E0;
+    -850px -150px 0 #FF4081, 
+    -250px 550px 0 #00E676,
+    -1000px 300px 0 #E040FB;
 }
 
 .text-kids-shadow {
-  text-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+  text-shadow: 4px 4px 0px rgba(0,0,0,0.2);
 }
 
 .text-kids-outline {
@@ -86,7 +87,17 @@
      3px -3px 0 #fff,
     -3px  3px 0 #fff,
      3px  3px 0 #fff,
-     5px  5px 0px rgba(0,0,0,0.15);
+     6px  6px 0px rgba(0,0,0,0.2);
+}
+
+/* Outline Hitam tipis untuk teks yang sangat terang */
+.text-kids-pop {
+  text-shadow: 
+    -2px -2px 0 #fff,  
+     2px -2px 0 #fff,
+    -2px  2px 0 #fff,
+     2px  2px 0 #fff,
+     0px  0px 10px rgba(0,0,0,0.1);
 }
 
 .floating {
