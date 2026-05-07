@@ -1,10 +1,8 @@
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const koalaMascot = PlaceHolderImages.find(img => img.id === 'mascot-koala');
   const makanImg = PlaceHolderImages.find(img => img.id === 'makan');
   const belajarImg = PlaceHolderImages.find(img => img.id === 'belajar');
 
@@ -12,18 +10,26 @@ export default function Home() {
     <main className="min-h-screen flex flex-col items-center justify-center p-6 relative">
       <div className="bg-pattern" />
       
-      {/* Header with Mascot */}
+      {/* Header with Colorful Text */}
       <div className="flex flex-col items-center mb-10">
-        <div className="relative w-24 h-24 mb-2">
-          <Image 
-            src={koalaMascot?.imageUrl || ""} 
-            alt="Mascot Koala" 
-            fill 
-            className="object-contain"
-          />
-        </div>
-        <h1 className="text-4xl md:text-5xl font-black text-white drop-shadow-[0_4px_0px_rgba(45,116,183,1)] uppercase tracking-tight text-center">
-          BELAJAR<br />ASYIK!
+        <h1 className="text-5xl md:text-7xl font-black drop-shadow-[0_4px_0px_rgba(45,116,183,0.5)] uppercase tracking-tight text-center leading-tight">
+          <div>
+            <span className="text-[#FF5C5C]">B</span>
+            <span className="text-[#FFAE42]">E</span>
+            <span className="text-[#FFD700]">L</span>
+            <span className="text-[#4CD137]">A</span>
+            <span className="text-[#487EB0]">J</span>
+            <span className="text-[#4BCFFA]">A</span>
+            <span className="text-[#A29BFE]">R</span>
+          </div>
+          <div>
+            <span className="text-[#FF5C5C]">A</span>
+            <span className="text-[#FFAE42]">S</span>
+            <span className="text-[#FFD700]">Y</span>
+            <span className="text-[#4CD137]">I</span>
+            <span className="text-[#487EB0]">K</span>
+            <span className="text-[#4BCFFA]">!</span>
+          </div>
         </h1>
       </div>
 
