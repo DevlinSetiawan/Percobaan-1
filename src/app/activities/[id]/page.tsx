@@ -30,53 +30,53 @@ export default async function ActivityDetailPage({ params }: PageProps) {
 
       {/* Top Section: Speaker */}
       <div className="w-full flex justify-end">
-        <div className="bg-white rounded-2xl p-2 pr-6 border-4 border-[#5FB1E8] shadow-lg flex items-center gap-3">
+        <div className="bg-white rounded-[2rem] p-3 pr-8 border-[5px] border-[#5FB1E8] shadow-xl flex items-center gap-4 transition-transform hover:scale-105">
           <AudioPlayerButton title={activity.title} />
           <div className="text-left">
-            <span className="block font-black text-slate-800 text-xl leading-none">{activity.title.toUpperCase()}</span>
-            <span className="text-xs font-bold text-slate-500">({activity.title.split('-').map(s => s.toUpperCase()).join('-')})</span>
+            <span className="block font-bold text-slate-800 text-2xl leading-none uppercase tracking-tight">{activity.title}</span>
+            <span className="text-sm font-medium text-slate-400">Tekan untuk suara</span>
           </div>
         </div>
       </div>
 
       {/* Central Illustration */}
-      <div className="relative flex-grow flex items-center justify-center w-full max-w-md my-4">
-        <div className="absolute inset-0 bg-white/40 rounded-full blur-3xl" />
-        <div className="relative w-full aspect-square z-10">
+      <div className="relative flex-grow flex items-center justify-center w-full max-w-lg my-6">
+        <div className="absolute inset-0 bg-white/50 rounded-full blur-[100px] scale-110" />
+        <div className="relative w-full aspect-square z-10 floating">
           <Image
             src={img?.imageUrl || ""}
             alt={activity.title}
             fill
             priority
-            className="object-contain drop-shadow-xl"
+            className="object-contain drop-shadow-2xl p-8"
           />
         </div>
       </div>
 
       {/* Bottom Title */}
-      <div className="mb-8">
-        <h1 className="text-7xl font-black text-slate-800 tracking-tighter drop-shadow-sm uppercase">
+      <div className="mb-10">
+        <h1 className="text-7xl md:text-8xl font-black text-slate-800 tracking-tighter uppercase text-kids-outline">
           {activity.title}
         </h1>
       </div>
 
       {/* Circular Navigation Buttons */}
-      <div className="w-full max-w-md flex items-center justify-between px-4 pb-4">
+      <div className="w-full max-w-md flex items-center justify-between px-4 pb-6">
         <Link href={`/activities/${prev.id}`}>
-          <Button variant="outline" size="icon" className="w-20 h-20 rounded-full bg-white border-4 border-[#5FB1E8] shadow-xl hover:scale-110">
-            <ChevronLeft className="w-12 h-12 text-[#5FB1E8]" />
+          <Button variant="outline" size="icon" className="w-24 h-24 rounded-full bg-white border-[6px] border-[#5FB1E8] shadow-2xl hover:scale-110 active:scale-90 group transition-all">
+            <ChevronLeft className="w-14 h-14 text-[#5FB1E8] transition-transform group-hover:-translate-x-1" />
           </Button>
         </Link>
         
         <Link href="/activities">
-          <Button variant="outline" size="icon" className="w-20 h-20 rounded-full bg-white border-4 border-[#5FB1E8] shadow-xl hover:scale-110">
-            <Home className="w-10 h-10 text-[#5FB1E8]" />
+          <Button variant="outline" size="icon" className="w-24 h-24 rounded-full bg-white border-[6px] border-[#F8B400] shadow-2xl hover:scale-110 active:scale-90 group transition-all">
+            <Home className="w-12 h-12 text-[#F8B400]" />
           </Button>
         </Link>
 
         <Link href={`/activities/${next.id}`}>
-          <Button variant="outline" size="icon" className="w-20 h-20 rounded-full bg-white border-4 border-[#5FB1E8] shadow-xl hover:scale-110">
-            <ChevronRight className="w-12 h-12 text-[#5FB1E8]" />
+          <Button variant="outline" size="icon" className="w-24 h-24 rounded-full bg-white border-[6px] border-[#7ED321] shadow-2xl hover:scale-110 active:scale-90 group transition-all">
+            <ChevronRight className="w-14 h-14 text-[#7ED321] transition-transform group-hover:translate-x-1" />
           </Button>
         </Link>
       </div>

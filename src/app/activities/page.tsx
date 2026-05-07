@@ -25,11 +25,11 @@ export default function ActivitiesPage() {
       {/* Header */}
       <header className="w-full max-w-4xl flex items-center justify-between mb-8">
         <Link href="/">
-          <Button variant="outline" size="icon" className="w-14 h-14 rounded-full bg-white border-4 border-primary shadow-lg hover:scale-110">
-            <Home className="w-8 h-8 text-primary" />
+          <Button variant="outline" size="icon" className="w-16 h-16 rounded-full bg-white border-4 border-primary shadow-lg hover:scale-110">
+            <Home className="w-10 h-10 text-primary" />
           </Button>
         </Link>
-        <h1 className="text-3xl md:text-5xl font-black text-white drop-shadow-[0_3px_0px_rgba(200,50,50,0.8)] uppercase tracking-tighter text-center">
+        <h1 className="text-4xl md:text-6xl font-black drop-shadow-[0_4px_0px_rgba(0,0,0,0.1)] uppercase tracking-tighter text-center flex gap-1">
           <span className="text-[#FF5C5C]">A</span>
           <span className="text-[#FFAE42]">K</span>
           <span className="text-[#FFD700]">T</span>
@@ -40,30 +40,30 @@ export default function ActivitiesPage() {
           <span className="text-[#FF5C5C]">A</span>
           <span className="text-[#FFAE42]">S</span>
           {' '}
-          <span className="text-white">HARIAN</span>
+          <span className="text-white ml-2">HARIAN</span>
         </h1>
-        <div className="w-14" /> {/* Spacer */}
+        <div className="w-16" /> {/* Spacer */}
       </header>
 
       {/* Activities Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl px-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-4xl px-2">
         {ACTIVITIES.map((activity, index) => {
           const img = PlaceHolderImages.find(p => p.id === activity.image_path);
           const colorClass = COLORS[index % COLORS.length];
           
           return (
             <Link key={activity.id} href={`/activities/${activity.id}`} className="group">
-              <div className={`${colorClass} rounded-[2rem] p-3 border-[4px] border-white shadow-lg transition-transform hover:scale-105 active:scale-95 aspect-square relative`}>
-                <div className="bg-white/90 rounded-2xl w-full h-full p-2 relative">
+              <div className={`${colorClass} rounded-[2.5rem] p-4 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.1)] transition-transform hover:scale-105 active:scale-95 aspect-square relative`}>
+                <div className="bg-white rounded-2xl w-full h-full p-2 relative border-4 border-black/5">
                   <Image 
                     src={img?.imageUrl || ""} 
                     alt={activity.title} 
                     fill 
-                    className="object-contain p-1"
+                    className="object-contain p-2"
                   />
                 </div>
               </div>
-              <p className="mt-2 font-black text-slate-800 text-lg uppercase text-center tracking-tighter">
+              <p className="mt-3 font-bold text-slate-800 text-xl uppercase text-center tracking-tight text-kids-shadow">
                 {activity.title}
               </p>
             </Link>
