@@ -9,19 +9,26 @@ export default function Home() {
       {/* Header with Visual Branding */}
       <div className="flex flex-col items-center mb-6 md:mb-10 mt-4 z-10">
         <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-center leading-none text-kids-outline">
-          <div className="flex gap-2 justify-center">
-            <span className="text-[#FF5C5C]">A</span>
-            <span className="text-[#FFAE42]">N</span>
-            <span className="text-[#FFD700]">A</span>
-            <span className="text-[#4CD137]">K</span>
+          <div className="flex gap-2 justify-center flex-wrap max-w-xs md:max-w-none">
+            <span className="text-[#FF5C5C]">B</span>
+            <span className="text-[#FFAE42]">R</span>
+            <span className="text-[#FFD700]">I</span>
+            <span className="text-[#4CD137]">G</span>
+            <span className="text-[#487EB0]">H</span>
+            <span className="text-[#4BCFFA]">T</span>
+            <span className="mx-1"></span>
+            <span className="text-[#A29BFE]">K</span>
+            <span className="text-[#FF5C5C]">I</span>
+            <span className="text-[#FFAE42]">D</span>
+            <span className="text-[#FFD700]">S</span>
           </div>
-          <div className="flex gap-2 justify-center mt-2 md:mt-3">
-            <span className="text-[#487EB0]">P</span>
-            <span className="text-[#4BCFFA]">I</span>
-            <span className="text-[#A29BFE]">N</span>
-            <span className="text-[#FF5C5C]">T</span>
-            <span className="text-[#FFAE42]">A</span>
-            <span className="text-[#FFD700]">R</span>
+          <div className="flex gap-2 justify-center mt-2 md:mt-4">
+            <span className="text-[#4CD137]">A</span>
+            <span className="text-[#487EB0]">U</span>
+            <span className="text-[#4BCFFA]">T</span>
+            <span className="text-[#A29BFE]">I</span>
+            <span className="text-[#FF5C5C]">S</span>
+            <span className="text-[#FFAE42]">M</span>
           </div>
         </h1>
       </div>

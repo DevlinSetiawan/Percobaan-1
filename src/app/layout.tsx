@@ -4,7 +4,7 @@ import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
-  title: 'Bright Kids Autism - Edukasi Anak',
+  title: 'Bright Kids Autism - Edukasi Anak Hebat',
   description: 'Aplikasi edukasi interaktif untuk anak hebat berbasis gambar dan suara',
 };
 
