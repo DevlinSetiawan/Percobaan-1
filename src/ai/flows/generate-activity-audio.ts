@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A Genkit flow for generating child-friendly audio narration from an activity title.
@@ -65,32 +66,53 @@ const generateActivityAudioFlow = ai.defineFlow(
     outputSchema: GenerateActivityAudioOutputSchema,
   },
   async (input) => {
-    const { media } = await ai.generate({
-      model: googleAI.model('gemini-2.5-flash-preview-tts'),
-      config: {
-        responseModalities: ['AUDIO'],
-        speechConfig: {
-          voiceConfig: {
-            prebuiltVoiceConfig: { voiceName: 'Algenib' }, // Algenib is a friendly child-like voice.
+    let retries = 3;
+    let delay = 2000;
+
+    while (retries > 0) {
+      try {
+        const { media } = await ai.generate({
+          model: googleAI.model('gemini-2.5-flash-preview-tts'),
+          config: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: 'Algenib' },
+              },
+            },
           },
-        },
-      },
-      prompt: `Please say: "${input}"`,
-    });
+          prompt: `Please say: "${input}"`,
+        });
 
-    if (!media) {
-      throw new Error('No audio media returned from the TTS model.');
+        if (!media) {
+          throw new Error('No audio media returned from the TTS model.');
+        }
+
+        const audioBuffer = Buffer.from(
+          media.url.substring(media.url.indexOf(',') + 1),
+          'base64'
+        );
+
+        const wavBase64 = await toWav(audioBuffer);
+
+        return {
+          audioDataUri: 'data:audio/wav;base64,' + wavBase64,
+        };
+      } catch (error: any) {
+        const errorMessage = error.message || '';
+        // Check for 429 Too Many Requests or quota issues
+        if (errorMessage.includes('429') || errorMessage.includes('RESOURCE_EXHAUSTED') || errorMessage.includes('quota')) {
+          retries--;
+          if (retries === 0) throw error;
+          
+          console.warn(`TTS Quota hit for "${input}", retrying in ${delay}ms... (${retries} retries left)`);
+          await new Promise(resolve => setTimeout(resolve, delay));
+          delay *= 2; // Exponential backoff
+          continue;
+        }
+        throw error;
+      }
     }
-
-    const audioBuffer = Buffer.from(
-      media.url.substring(media.url.indexOf(',') + 1),
-      'base64'
-    );
-
-    const wavBase64 = await toWav(audioBuffer);
-
-    return {
-      audioDataUri: 'data:audio/wav;base64,' + wavBase64,
-    };
+    throw new Error('Failed to generate audio after several retries due to quota limits.');
   }
 );

@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { Home, RefreshCw, Volume2, Loader2, CheckCircle2, XCircle } from 'lucide-react';
+import { Home, RefreshCw, Volume2, Loader2, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ACTIVITIES, Activity } from '@/lib/data';
 import { generateActivityAudio } from "@/ai/flows/generate-activity-audio";
@@ -16,6 +17,7 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
   const [quizFinished, setQuizFinished] = useState(false);
   const [preloadedAudio, setPreloadedAudio] = useState<string | null>(null);
+  const [audioError, setAudioError] = useState(false);
 
   const currentActivity = ACTIVITIES[currentQuestionIndex];
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -27,7 +29,25 @@ export default function QuizPage() {
     setOptions(selectedOptions.sort(() => 0.5 - Math.random()));
   }, [currentActivity]);
 
-  // Pre-fetch audio as soon as question changes with Cache Check
+  const fetchAudio = useCallback(async (promptText: string) => {
+    setAudioError(false);
+    setIsLoadingAudio(true);
+    try {
+      const result = await generateActivityAudio(promptText);
+      audioCache.set(promptText, result.audioDataUri);
+      setPreloadedAudio(result.audioDataUri);
+      
+      const audio = new Audio(result.audioDataUri);
+      audioRef.current = audio;
+      await audio.play().catch(e => console.log("Play failed:", e));
+    } catch (error) {
+      console.error("Failed to fetch quiz audio:", error);
+      setAudioError(true);
+    } finally {
+      setIsLoadingAudio(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (!quizFinished && currentActivity) {
       const promptText = currentActivity.quiz_prompt;
@@ -35,34 +55,22 @@ export default function QuizPage() {
 
       if (cached) {
         setPreloadedAudio(cached);
+        setAudioError(false);
         const audio = new Audio(cached);
         audioRef.current = audio;
-        audio.play().catch(e => console.log("Auto-play blocked by browser"));
+        audio.play().catch(e => console.log("Auto-play blocked"));
         return;
       }
 
       setPreloadedAudio(null);
-      setIsLoadingAudio(true);
+      // Small delay to prevent hitting quota too fast on rapid question changes
+      const timer = setTimeout(() => {
+        fetchAudio(promptText);
+      }, 500);
       
-      const fetchAudio = async () => {
-        try {
-          const result = await generateActivityAudio(promptText);
-          audioCache.set(promptText, result.audioDataUri);
-          setPreloadedAudio(result.audioDataUri);
-          setIsLoadingAudio(false);
-          
-          const audio = new Audio(result.audioDataUri);
-          audioRef.current = audio;
-          await audio.play();
-        } catch (error) {
-          console.error("Failed to preload quiz audio:", error);
-          setIsLoadingAudio(false);
-        }
-      };
-      
-      fetchAudio();
+      return () => clearTimeout(timer);
     }
-  }, [currentQuestionIndex, quizFinished, currentActivity]);
+  }, [currentQuestionIndex, quizFinished, currentActivity, fetchAudio]);
 
   useEffect(() => {
     if (!quizFinished) {
@@ -80,22 +88,10 @@ export default function QuizPage() {
         audioRef.current = audio;
         await audio.play();
       }
-    } else if (!isLoadingAudio) {
-      setIsLoadingAudio(true);
-      try {
-        const result = await generateActivityAudio(currentActivity.quiz_prompt);
-        audioCache.set(currentActivity.quiz_prompt, result.audioDataUri);
-        setPreloadedAudio(result.audioDataUri);
-        const audio = new Audio(result.audioDataUri);
-        audioRef.current = audio;
-        await audio.play();
-        setIsLoadingAudio(false);
-      } catch (error) {
-        console.error("Failed to play prompt:", error);
-        setIsLoadingAudio(false);
-      }
+    } else {
+      fetchAudio(currentActivity.quiz_prompt);
     }
-  }, [currentActivity, isLoadingAudio, preloadedAudio]);
+  }, [currentActivity, preloadedAudio, fetchAudio]);
 
   const handleOptionClick = (activity: Activity) => {
     if (feedback !== null) return;
@@ -123,6 +119,7 @@ export default function QuizPage() {
     setQuizFinished(false);
     setFeedback(null);
     setPreloadedAudio(null);
+    setAudioError(false);
   };
 
   if (quizFinished) {
@@ -166,9 +163,9 @@ export default function QuizPage() {
         <Button 
           onClick={playPrompt} 
           disabled={isLoadingAudio}
-          className="w-12 h-12 rounded-full border-4 border-white bg-primary p-0"
+          className={`w-12 h-12 rounded-full border-4 border-white p-0 ${audioError ? 'bg-destructive' : 'bg-primary'}`}
         >
-          {isLoadingAudio ? <Loader2 className="animate-spin" /> : <Volume2 />}
+          {isLoadingAudio ? <Loader2 className="animate-spin" /> : audioError ? <AlertCircle /> : <Volume2 />}
         </Button>
       </header>
 
@@ -177,6 +174,9 @@ export default function QuizPage() {
         <h2 className="text-2xl md:text-4xl font-black text-slate-800 text-kids-outline uppercase tracking-tight">
           DI MANA GAMBAR {currentActivity?.title}?
         </h2>
+        {audioError && (
+          <p className="text-destructive font-bold text-sm mt-2">Maaf, suara tidak bisa dimuat. Coba lagi nanti ya!</p>
+        )}
       </div>
 
       {/* Options Grid */}
