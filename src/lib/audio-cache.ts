@@ -1,21 +1,13 @@
+
 'use client';
 
 /**
- * Utilitas sederhana untuk menyimpan audio base64 di memori browser (cache).
- * Ini mencegah pemanggilan API TTS berulang kali untuk kata yang sama.
+ * AudioCache dihapus karena kita tidak lagi menggunakan audio data URI dari API.
+ * Web Speech API berjalan langsung di browser tanpa perlu caching data.
  */
 class AudioCache {
-  private cache: Map<string, string> = new Map();
-
-  get(text: string): string | null {
-    if (typeof window === 'undefined') return null;
-    return this.cache.get(text) || null;
-  }
-
-  set(text: string, dataUri: string): void {
-    if (typeof window === 'undefined') return;
-    this.cache.set(text, dataUri);
-  }
+  get(text: string): string | null { return null; }
+  set(text: string, dataUri: string): void {}
 }
 
 export const audioCache = new AudioCache();
