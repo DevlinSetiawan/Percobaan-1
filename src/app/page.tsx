@@ -31,17 +31,17 @@ export default function Home() {
 
       {/* Main Buttons - 3 Icons Grid */}
       <div className="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 px-4 items-stretch mb-10 z-10">
-        {/* Activity Daily */}
+        {/* Daily Activity */}
         <Link href="/activities" className="group h-full">
           <div className="bg-[#5FB1E8] rounded-[2rem] p-4 md:p-5 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.15)] transition-all hover:scale-105 active:scale-95 flex flex-col items-center h-full">
             <div className="bg-white rounded-[1.5rem] p-2 w-full aspect-square max-w-[140px] md:max-w-none relative mb-3 overflow-hidden border-4 border-[#487EB0]/20 flex items-center justify-center">
               <div className="w-full h-full bg-slate-50 rounded-[1rem] border-4 border-dashed border-slate-200 flex items-center justify-center floating">
-                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center">FOTO<br/>HARIAN</span>
+                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center text-kids-pop">DAILY<br/>ACTIVITY</span>
               </div>
             </div>
             <div className="flex-grow flex items-center justify-center">
               <h2 className="text-xl md:text-2xl font-black text-white uppercase text-center leading-tight tracking-tight text-kids-shadow">
-                AKTIVITAS<br />HARIAN
+                DAILY<br />ACTIVITY
               </h2>
             </div>
           </div>
@@ -52,28 +52,28 @@ export default function Home() {
           <div className="bg-[#F5A623] rounded-[2rem] p-4 md:p-5 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.15)] transition-all hover:scale-105 active:scale-95 flex flex-col items-center h-full">
             <div className="bg-white rounded-[1.5rem] p-2 w-full aspect-square max-w-[140px] md:max-w-none relative mb-3 overflow-hidden border-4 border-[#FFAE42]/20 flex items-center justify-center">
               <div className="w-full h-full bg-slate-50 rounded-[1rem] border-4 border-dashed border-slate-200 flex items-center justify-center floating">
-                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center">FOTO<br/>BAHASA</span>
+                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center text-kids-pop">BAHASA</span>
               </div>
             </div>
             <div className="flex-grow flex items-center justify-center">
               <h2 className="text-xl md:text-2xl font-black text-white uppercase text-center leading-tight tracking-tight text-kids-shadow">
-                BELAJAR<br/>BAHASA
+                BAHASA
               </h2>
             </div>
           </div>
         </Link>
 
-        {/* Kuis */}
+        {/* Quis */}
         <Link href="/quiz" className="group h-full">
           <div className="bg-[#7ED321] rounded-[2rem] p-4 md:p-5 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.15)] transition-all hover:scale-105 active:scale-95 flex flex-col items-center h-full">
             <div className="bg-white rounded-[1.5rem] p-2 w-full aspect-square max-w-[140px] md:max-w-none relative mb-3 overflow-hidden border-4 border-[#4CD137]/20 flex items-center justify-center">
               <div className="w-full h-full bg-slate-50 rounded-[1rem] border-4 border-dashed border-slate-200 flex items-center justify-center floating">
-                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center">FOTO<br/>KUIS</span>
+                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center text-kids-pop">QUIS</span>
               </div>
             </div>
             <div className="flex-grow flex items-center justify-center">
               <h2 className="text-xl md:text-2xl font-black text-white uppercase text-center leading-tight tracking-tight text-kids-shadow">
-                MAIN<br/>KUIS
+                QUIS
               </h2>
             </div>
           </div>

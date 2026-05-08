@@ -32,8 +32,8 @@ export default function BahasaPage() {
             <Home className="w-5 h-5 md:w-8 md:h-8 text-primary" />
           </Button>
         </Link>
-        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase tracking-tight text-center leading-tight">
-          BELAJAR<br />BAHASA
+        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase tracking-tight text-center leading-tight cursor-pointer" onClick={() => speechService.speak("Bahasa")}>
+          BAHASA
         </h1>
         <div className="w-10 md:w-14" />
       </header>

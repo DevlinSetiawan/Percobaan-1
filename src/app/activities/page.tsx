@@ -25,7 +25,7 @@ export default function ActivitiesPage() {
 
   return (
     <main className="min-h-screen p-4 flex flex-col items-center relative overflow-x-hidden">
-      <div className="star-bg" />
+      <div className="bg-pattern" />
       
       {/* Header */}
       <header className="w-full max-w-5xl flex flex-col md:flex-row items-center justify-between mb-8 mt-4 px-2 z-10 gap-4 md:gap-8">
@@ -40,24 +40,22 @@ export default function ActivitiesPage() {
         </Link>
         
         <h1 className="text-xl md:text-3xl font-black drop-shadow-[0_4px_0px_rgba(0,0,0,0.1)] uppercase tracking-tighter text-center flex flex-col md:flex-row justify-center items-center gap-y-2 md:gap-x-8">
-          <div className="flex gap-1 cursor-pointer" onClick={() => speechService.speak("Aktivitas")}>
-            <span className="text-[#FF5C5C] text-kids-outline">A</span>
-            <span className="text-[#FFAE42] text-kids-outline">K</span>
-            <span className="text-[#FFD700] text-kids-outline">T</span>
-            <span className="text-[#4CD137] text-kids-outline">I</span>
-            <span className="text-[#487EB0] text-kids-outline">V</span>
-            <span className="text-[#4BCFFA] text-kids-outline">I</span>
-            <span className="text-[#A29BFE] text-kids-outline">T</span>
-            <span className="text-[#FF5C5C] text-kids-outline">A</span>
-            <span className="text-[#FFAE42] text-kids-outline">S</span>
+          <div className="flex gap-1 cursor-pointer" onClick={() => speechService.speak("Daily")}>
+            <span className="text-[#FF5C5C] text-kids-outline">D</span>
+            <span className="text-[#FFAE42] text-kids-outline">A</span>
+            <span className="text-[#FFD700] text-kids-outline">I</span>
+            <span className="text-[#4CD137] text-kids-outline">L</span>
+            <span className="text-[#487EB0] text-kids-outline">Y</span>
           </div>
-          <div className="flex gap-1 cursor-pointer" onClick={() => speechService.speak("Harian")}>
-            <span className="text-[#FFD700] text-kids-outline">H</span>
-            <span className="text-[#4CD137] text-kids-outline">A</span>
-            <span className="text-[#487EB0] text-kids-outline">R</span>
-            <span className="text-[#4BCFFA] text-kids-outline">I</span>
-            <span className="text-[#A29BFE] text-kids-outline">A</span>
-            <span className="text-[#FF5C5C] text-kids-outline">N</span>
+          <div className="flex gap-1 cursor-pointer" onClick={() => speechService.speak("Activity")}>
+            <span className="text-[#4BCFFA] text-kids-outline">A</span>
+            <span className="text-[#A29BFE] text-kids-outline">C</span>
+            <span className="text-[#FF5C5C] text-kids-outline">T</span>
+            <span className="text-[#FFAE42] text-kids-outline">I</span>
+            <span className="text-[#FFD700] text-kids-outline">V</span>
+            <span className="text-[#4CD137] text-kids-outline">I</span>
+            <span className="text-[#487EB0] text-kids-outline">T</span>
+            <span className="text-[#4BCFFA] text-kids-outline">Y</span>
           </div>
         </h1>
         
@@ -79,7 +77,7 @@ export default function ActivitiesPage() {
               <div className={`${colorClass} rounded-[1.5rem] md:rounded-[2rem] p-3 md:p-4 border-[5px] md:border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.1)] transition-all group-hover:scale-105 active:scale-95 aspect-square relative`}>
                 <div className="bg-white rounded-[1rem] md:rounded-[1.2rem] w-full h-full p-2 relative border-4 border-black/5 flex items-center justify-center overflow-hidden">
                   <div className="w-full h-full bg-slate-50 rounded-[0.8rem] md:rounded-[1rem] border-4 border-dashed border-slate-200 flex items-center justify-center floating">
-                    <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest">FOTO</span>
+                    <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest text-kids-pop">FOTO</span>
                   </div>
                 </div>
               </div>
