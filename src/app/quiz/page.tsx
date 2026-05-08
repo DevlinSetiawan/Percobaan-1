@@ -3,10 +3,12 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Home, RefreshCw, Volume2, CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ACTIVITIES, Activity } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function QuizPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -54,8 +56,6 @@ export default function QuizPage() {
     if (activity.id === currentActivity.id) {
       setFeedback('correct');
       setScore(prev => prev + 1);
-      
-      // Ucapkan pujian ramah anak
       speechService.speak("Pintar sekali!");
 
       setTimeout(() => {
@@ -68,7 +68,6 @@ export default function QuizPage() {
       }, 2000);
     } else {
       setFeedback('wrong');
-      // Ucapkan instruksi coba lagi
       speechService.speak("Coba lagi ya!");
       setTimeout(() => setFeedback(null), 1500);
     }
@@ -133,27 +132,41 @@ export default function QuizPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 md:gap-8 w-full max-w-3xl z-10 mb-8">
-        {options.map((option) => (
-          <button
-            key={option.id}
-            onClick={() => handleOptionClick(option)}
-            className={`
-              relative bg-white rounded-[2rem] p-4 border-[6px] shadow-lg transition-all active:scale-95
-              ${feedback === 'correct' && option.id === currentActivity.id ? 'border-[#7ED321] scale-105' : 'border-white'}
-              ${feedback === 'wrong' && option.id !== currentActivity.id ? 'opacity-50' : 'opacity-100'}
-              hover:border-primary/30
-            `}
-          >
-            <div className="aspect-square bg-slate-50 rounded-[1.5rem] border-4 border-dashed border-slate-200 flex items-center justify-center overflow-hidden">
-               <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest">{option.title}</span>
-            </div>
-            {feedback === 'correct' && option.id === currentActivity.id && (
-              <div className="absolute inset-0 flex items-center justify-center bg-[#7ED321]/20 rounded-[2rem]">
-                <CheckCircle2 className="w-20 h-20 text-[#7ED321]" />
+        {options.map((option) => {
+          const imageData = PlaceHolderImages.find(img => img.id === option.image_path);
+          return (
+            <button
+              key={option.id}
+              onClick={() => handleOptionClick(option)}
+              className={`
+                relative bg-white rounded-[2rem] p-3 border-[6px] shadow-lg transition-all active:scale-95 overflow-hidden
+                ${feedback === 'correct' && option.id === currentActivity.id ? 'border-[#7ED321] scale-105' : 'border-white'}
+                ${feedback === 'wrong' && option.id !== currentActivity.id ? 'opacity-50' : 'opacity-100'}
+                hover:border-primary/30
+              `}
+            >
+              <div className="aspect-square bg-slate-50 rounded-[1.5rem] border-2 border-dashed border-slate-200 flex items-center justify-center overflow-hidden">
+                 {imageData ? (
+                   <Image 
+                     src={imageData.imageUrl} 
+                     alt={option.title}
+                     width={400}
+                     height={400}
+                     className="w-full h-full object-cover"
+                     data-ai-hint={imageData.imageHint}
+                   />
+                 ) : (
+                   <span className="text-slate-300 font-black text-xl uppercase tracking-widest">{option.title}</span>
+                 )}
               </div>
-            )}
-          </button>
-        ))}
+              {feedback === 'correct' && option.id === currentActivity.id && (
+                <div className="absolute inset-0 flex items-center justify-center bg-[#7ED321]/20 rounded-[1.5rem]">
+                  <CheckCircle2 className="w-20 h-20 text-[#7ED321]" />
+                </div>
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {feedback === 'wrong' && (

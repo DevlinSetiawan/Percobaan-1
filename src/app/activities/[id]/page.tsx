@@ -2,12 +2,14 @@
 "use client";
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AudioPlayerButton from '@/components/AudioPlayerButton';
 import { getActivityById, getNextActivity, getPreviousActivity } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function ActivityDetailPage() {
   const params = useParams();
@@ -16,6 +18,8 @@ export default function ActivityDetailPage() {
   const activity = getActivityById(id);
   const nextActivity = getNextActivity(id);
   const prevActivity = getPreviousActivity(id);
+
+  const imageData = PlaceHolderImages.find(img => img.id === activity?.image_path);
 
   if (!activity) {
     return (
@@ -37,7 +41,6 @@ export default function ActivityDetailPage() {
     <main className="min-h-screen flex flex-col items-center justify-between p-4 md:p-6 relative overflow-hidden">
       <div className="bg-pattern" />
 
-      {/* Top Section: Speaker and Title Info */}
       <div className="w-full flex justify-end z-20">
         <div className="bg-white rounded-full p-2 pr-4 md:p-2 md:pr-6 border-[4px] border-[#5FB1E8] shadow-xl flex items-center gap-2 md:gap-3 transition-transform hover:scale-105">
           <AudioPlayerButton title={activity.title} />
@@ -48,22 +51,31 @@ export default function ActivityDetailPage() {
         </div>
       </div>
 
-      {/* Central Illustration Area */}
       <div className="relative flex-grow flex items-center justify-center w-full max-w-xl my-4 px-4">
         <div className="absolute inset-0 bg-white/40 rounded-full blur-[40px] md:blur-[60px] scale-110" />
         <div 
-          className="relative w-full max-w-[160px] md:max-w-xs aspect-square z-10 floating flex items-center justify-center cursor-pointer"
+          className="relative w-full max-w-[280px] md:max-w-md aspect-square z-10 floating flex items-center justify-center cursor-pointer"
           onClick={handlePlaySound}
         >
-          <div className="bg-white rounded-[1.5rem] md:rounded-[2.5rem] p-3 md:p-5 w-full h-full border-[5px] md:border-[6px] border-white shadow-2xl flex items-center justify-center">
-             <div className="w-full h-full bg-slate-50 rounded-[1rem] md:rounded-[1.5rem] border-4 border-dashed border-slate-200 flex items-center justify-center overflow-hidden">
-                <span className="text-slate-300 font-black text-sm md:text-xl uppercase tracking-widest text-center px-4">FOTO</span>
-             </div>
+          <div className="bg-white rounded-[2rem] md:rounded-[3rem] p-3 md:p-5 w-full h-full border-[6px] md:border-[10px] border-white shadow-2xl flex items-center justify-center overflow-hidden">
+             {imageData ? (
+               <Image 
+                 src={imageData.imageUrl} 
+                 alt={activity.title}
+                 width={600}
+                 height={600}
+                 className="w-full h-full object-cover rounded-[1.5rem] md:rounded-[2rem]"
+                 data-ai-hint={imageData.imageHint}
+               />
+             ) : (
+               <div className="w-full h-full bg-slate-50 rounded-[1.5rem] border-4 border-dashed border-slate-200 flex items-center justify-center">
+                  <span className="text-slate-300 font-black text-sm md:text-xl uppercase tracking-widest">FOTO</span>
+               </div>
+             )}
           </div>
         </div>
       </div>
 
-      {/* Bottom Content Area */}
       <div className="w-full flex flex-col items-center mb-4 z-10">
         <h1 
           className="text-2xl md:text-4xl font-black text-slate-800 tracking-tighter uppercase text-kids-outline text-center mb-6 md:mb-8 cursor-pointer"
@@ -72,16 +84,15 @@ export default function ActivityDetailPage() {
           {activity.title}
         </h1>
 
-        {/* Circular Navigation Buttons */}
         <div className="w-full max-w-md flex items-center justify-around gap-4 px-4 pb-4">
           <Link href={`/activities/${prevActivity.id}`}>
             <Button 
               variant="outline" 
               size="icon" 
-              className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-[4px] md:border-[5px] border-[#5FB1E8] shadow-[0_4px_0px_rgba(95,177,232,0.3)] hover:scale-110 active:scale-90 group transition-all"
+              className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white border-[4px] md:border-[6px] border-[#5FB1E8] shadow-lg hover:scale-110 active:scale-90 group transition-all"
               onClick={() => speechService.speak("Sebelumnya")}
             >
-              <ChevronLeft className="w-6 h-6 md:w-8 md:h-8 text-[#5FB1E8] transition-transform group-hover:-translate-x-1" />
+              <ChevronLeft className="w-6 h-6 md:w-10 md:h-10 text-[#5FB1E8]" />
             </Button>
           </Link>
           
@@ -89,9 +100,9 @@ export default function ActivityDetailPage() {
             <Button 
               variant="outline" 
               size="icon" 
-              className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border-[4px] md:border-[5px] border-[#F8B400] shadow-[0_4px_0px_rgba(248,180,0,0.3)] hover:scale-110 active:scale-90 transition-all"
+              className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-white border-[4px] md:border-[6px] border-[#F8B400] shadow-lg hover:scale-110 active:scale-90 transition-all"
             >
-              <Home className="w-5 h-5 md:w-6 md:h-6 text-[#F8B400]" />
+              <Home className="w-5 h-5 md:w-8 md:h-8 text-[#F8B400]" />
             </Button>
           </Link>
 
@@ -99,10 +110,10 @@ export default function ActivityDetailPage() {
             <Button 
               variant="outline" 
               size="icon" 
-              className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-[4px] md:border-[5px] border-[#7ED321] shadow-[0_4px_0px_rgba(126,211,33,0.3)] hover:scale-110 active:scale-90 group transition-all"
+              className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white border-[4px] md:border-[6px] border-[#7ED321] shadow-lg hover:scale-110 active:scale-90 group transition-all"
               onClick={() => speechService.speak("Berikutnya")}
             >
-              <ChevronRight className="w-6 h-6 md:w-8 md:h-8 text-[#7ED321] transition-transform group-hover:translate-x-1" />
+              <ChevronRight className="w-6 h-6 md:w-10 md:h-10 text-[#7ED321]" />
             </Button>
           </Link>
         </div>

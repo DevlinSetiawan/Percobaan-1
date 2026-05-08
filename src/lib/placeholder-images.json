@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "mandi",
+      "description": "Anak sedang mandi di bak",
+      "imageUrl": "https://picsum.photos/seed/mandi1/600/600",
+      "imageHint": "child bath"
+    },
+    {
+      "id": "tidur",
+      "description": "Anak sedang tidur nyenyak",
+      "imageUrl": "https://picsum.photos/seed/tidur1/600/600",
+      "imageHint": "child sleep"
+    },
+    {
+      "id": "makan",
+      "description": "Anak sedang makan bersama",
+      "imageUrl": "https://picsum.photos/seed/makan1/600/600",
+      "imageHint": "child eat"
+    },
+    {
+      "id": "berpakaian",
+      "description": "Anak sedang memakai baju",
+      "imageUrl": "https://picsum.photos/seed/baju1/600/600",
+      "imageHint": "child dressing"
+    },
+    {
+      "id": "minum",
+      "description": "Anak sedang minum air",
+      "imageUrl": "https://picsum.photos/seed/minum1/600/600",
+      "imageHint": "child drink"
+    },
+    {
+      "id": "sikat-gigi",
+      "description": "Anak sedang sikat gigi",
+      "imageUrl": "https://picsum.photos/seed/gigi1/600/600",
+      "imageHint": "brush teeth"
+    },
+    {
+      "id": "cuci-tangan",
+      "description": "Anak mencuci tangan",
+      "imageUrl": "https://picsum.photos/seed/tangan1/600/600",
+      "imageHint": "wash hands"
+    },
+    {
+      "id": "pakai-sepatu",
+      "description": "Anak memakai sepatu",
+      "imageUrl": "https://picsum.photos/seed/sepatu1/600/600",
+      "imageHint": "wear shoes"
+    },
+    {
+      "id": "belajar",
+      "description": "Anak membaca buku",
+      "imageUrl": "https://picsum.photos/seed/buku1/600/600",
+      "imageHint": "child book"
+    },
+    {
+      "id": "bangun",
+      "description": "Anak bangun tidur",
+      "imageUrl": "https://picsum.photos/seed/bangun1/600/600",
+      "imageHint": "child wake"
+    },
+    {
+      "id": "sekolah",
+      "description": "Anak pergi sekolah",
+      "imageUrl": "https://picsum.photos/seed/sekolah1/600/600",
+      "imageHint": "school child"
+    },
+    {
+      "id": "ayunan",
+      "description": "Anak main ayunan",
+      "imageUrl": "https://picsum.photos/seed/ayunan1/600/600",
+      "imageHint": "kids swing"
+    }
+  ]
 }
