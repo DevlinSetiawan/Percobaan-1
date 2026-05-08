@@ -34,7 +34,7 @@ export default function MembacaKalimatPage() {
             <ChevronLeft className="text-slate-700 w-6 h-6" />
           </Button>
         </Link>
-        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase">BACA KALIMAT</h1>
+        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase">CERITA SERU</h1>
         <Link href="/">
           <Button variant="outline" size="icon" className="w-12 h-12 md:w-14 md:h-14 rounded-full border-[5px] border-white bg-white/80 shadow-md">
             <Home className="text-slate-700 w-5 h-5" />
@@ -46,7 +46,7 @@ export default function MembacaKalimatPage() {
         <div className="bg-white rounded-[4rem] p-8 md:p-12 border-[12px] border-[#F5A623] shadow-2xl w-full flex flex-col items-center gap-8 md:gap-12 relative">
           <div className="w-full max-w-sm aspect-video bg-slate-50 rounded-[3rem] border-4 border-dashed border-slate-200 flex items-center justify-center overflow-hidden shadow-inner">
              <div className="text-slate-300 font-black text-2xl md:text-3xl uppercase tracking-widest text-center px-6 leading-tight">
-               VISUAL<br />AKTIVITAS
+               AKTIVITAS<br />SERU
              </div>
           </div>
 

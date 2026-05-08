@@ -24,7 +24,7 @@ export default function MembacaKataPage() {
 
   useEffect(() => {
     generateOptions();
-    speechService.speak(`Mana kata ${current.kata}?`);
+    speechService.speak(`Pilih kata ${current.kata}!`);
   }, [index, generateOptions, current.kata]);
 
   const handleSelect = (item: EjaanMateri) => {
@@ -54,7 +54,7 @@ export default function MembacaKataPage() {
             <ChevronLeft className="text-slate-700 w-6 h-6" />
           </Button>
         </Link>
-        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase">BACA KATA</h1>
+        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase">KATA PINTAR</h1>
         <Link href="/">
           <Button variant="outline" size="icon" className="w-12 h-12 md:w-14 md:h-14 rounded-full border-[5px] border-white bg-white/80 shadow-md">
             <Home className="text-slate-700 w-5 h-5" />
@@ -65,12 +65,12 @@ export default function MembacaKataPage() {
       <div className="bg-white rounded-[3.5rem] p-8 border-[10px] border-[#7ED321] shadow-2xl w-full max-w-lg flex flex-col items-center gap-8 z-10">
         <div className="w-full aspect-square max-w-[220px] bg-slate-50 rounded-[2.5rem] border-4 border-dashed border-slate-200 flex items-center justify-center overflow-hidden floating">
            <span className="text-slate-300 font-black text-2xl uppercase text-center px-4">
-             GAMBAR<br />{current.kata}
+             LIHAT<br />GAMBAR
            </span>
         </div>
 
         <p className="text-2xl md:text-3xl font-black text-slate-800 text-center text-kids-shadow leading-tight">
-          PILIH KATA YANG BENAR!
+          PILIH TULISAN YANG PAS!
         </p>
 
         <div className="grid grid-cols-1 gap-4 w-full">
@@ -78,7 +78,7 @@ export default function MembacaKataPage() {
             <Button 
               key={opt.id}
               onClick={() => handleSelect(opt)}
-              className={`h-20 text-3xl md:text-4xl font-black rounded-3xl border-[6px] shadow-[0_8px_0px_rgba(0,0,0,0.1)] transition-all
+              className={`h-20 text-3xl md:text-4xl font-black rounded-3xl border-[6px] shadow-[0_8px_0_rgba(0,0,0,0.1)] transition-all
                 ${feedback === true && opt.id === current.id ? 'bg-[#7ED321] border-white text-white scale-105 shadow-none translate-y-2' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-white'}
                 ${feedback === false && opt.id !== current.id ? 'opacity-50' : ''}
               `}

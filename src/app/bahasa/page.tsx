@@ -7,10 +7,10 @@ import { Button } from '@/components/ui/button';
 import { speechService } from '@/lib/speech-service';
 
 const MODULES = [
-  { id: 'huruf', title: 'HURUF', icon: Type, color: 'bg-[#FF5C5C]', path: '/bahasa/huruf', desc: 'A - Z' },
-  { id: 'mengeja', title: 'MENGEJA', icon: SpellCheck, color: 'bg-[#5FB1E8]', path: '/bahasa/mengeja', desc: 'E-J-A' },
-  { id: 'kata', title: 'BACA KATA', icon: BookOpen, color: 'bg-[#7ED321]', path: '/bahasa/kata', desc: 'KATA' },
-  { id: 'kalimat', title: 'KALIMAT', icon: MessageCircle, color: 'bg-[#F5A623]', path: '/bahasa/kalimat', desc: 'BACA' },
+  { id: 'huruf', title: 'ABC CERIA', icon: Type, color: 'bg-[#FF5C5C]', path: '/bahasa/huruf', desc: 'Kenal Huruf' },
+  { id: 'mengeja', title: 'EJA AJAIB', icon: SpellCheck, color: 'bg-[#5FB1E8]', path: '/bahasa/mengeja', desc: 'Belajar Eja' },
+  { id: 'kata', title: 'KATA PINTAR', icon: BookOpen, color: 'bg-[#7ED321]', path: '/bahasa/kata', desc: 'Tebak Kata' },
+  { id: 'kalimat', title: 'CERITA SERU', icon: MessageCircle, color: 'bg-[#F5A623]', path: '/bahasa/kalimat', desc: 'Baca Kalimat' },
 ];
 
 export default function BahasaPage() {
@@ -32,8 +32,8 @@ export default function BahasaPage() {
             <Home className="w-6 h-6 md:w-10 md:h-10 text-primary" />
           </Button>
         </Link>
-        <h1 className="text-2xl md:text-5xl font-black text-white text-kids-outline uppercase tracking-tight">
-          BELAJAR BAHASA
+        <h1 className="text-2xl md:text-5xl font-black text-white text-kids-outline uppercase tracking-tight text-center">
+          BELAJAR<br />BAHASA
         </h1>
         <div className="w-12 md:w-16" />
       </header>

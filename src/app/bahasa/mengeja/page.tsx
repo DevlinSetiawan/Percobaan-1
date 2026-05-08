@@ -46,7 +46,7 @@ export default function MengejaPage() {
             <ChevronLeft className="text-slate-700 w-6 h-6" />
           </Button>
         </Link>
-        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase">AYO MENGEJA</h1>
+        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase">EJA AJAIB</h1>
         <Link href="/">
           <Button variant="outline" size="icon" className="w-12 h-12 md:w-14 md:h-14 rounded-full border-[5px] border-white bg-white/80 shadow-md">
             <Home className="text-slate-700 w-5 h-5" />
@@ -78,10 +78,10 @@ export default function MengejaPage() {
           <Button 
             onClick={handleEja} 
             disabled={isSpelling}
-            className="flex-1 bg-[#5FB1E8] h-16 md:h-20 rounded-full text-xl md:text-2xl font-black shadow-[0_8px_0px_rgba(0,0,0,0.1)] hover:scale-105 active:scale-95 active:shadow-none transition-all disabled:opacity-50"
+            className="flex-1 bg-[#5FB1E8] h-16 md:h-20 rounded-full text-xl md:text-2xl font-black shadow-[0_8px_0_rgba(0,0,0,0.1)] hover:scale-105 active:scale-95 active:shadow-none transition-all disabled:opacity-50"
           >
             {isSpelling ? <RefreshCw className="mr-2 animate-spin" /> : <Play className="mr-2 fill-white" />} 
-            {isSpelling ? 'MENGEJA...' : 'EJA KATA'}
+            {isSpelling ? 'MENGEJA...' : 'EJA SEKARANG'}
           </Button>
         </div>
       </div>

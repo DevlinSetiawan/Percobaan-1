@@ -34,7 +34,7 @@ export default function HurufPage() {
             <ChevronLeft className="text-slate-700 w-6 h-6 md:w-8 md:h-8" />
           </Button>
         </Link>
-        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase tracking-tight">ALFABET</h1>
+        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase tracking-tight">ABC CERIA</h1>
         <Link href="/">
           <Button variant="outline" size="icon" className="w-12 h-12 md:w-14 md:h-14 rounded-full border-[5px] border-white bg-white/80 shadow-md">
             <Home className="text-slate-700 w-5 h-5 md:w-7 md:h-7" />
@@ -50,7 +50,7 @@ export default function HurufPage() {
           
           <div className="w-full aspect-square bg-slate-50 rounded-[2.5rem] border-4 border-dashed border-slate-200 flex items-center justify-center overflow-hidden mb-2 cursor-pointer group" onClick={handlePlay}>
             <div className="text-slate-300 font-black text-2xl md:text-3xl uppercase tracking-widest text-center px-4 group-hover:scale-110 transition-transform">
-              FOTO<br />{item.kata.split(' ')[0]}
+              GAMBAR<br />{item.kata.split(' ')[0]}
             </div>
           </div>
 
@@ -72,13 +72,13 @@ export default function HurufPage() {
           onClick={prev} 
           className="flex-1 bg-white text-slate-700 border-[5px] border-slate-200 h-14 md:h-16 rounded-3xl font-black text-xl shadow-[0_6px_0px_rgba(0,0,0,0.05)] active:translate-y-1 active:shadow-none transition-all"
         >
-          PREV
+          MUNDUR
         </Button>
         <Button 
           onClick={next} 
           className="flex-1 bg-[#FF5C5C] text-white h-14 md:h-16 rounded-3xl font-black text-xl shadow-[0_6px_0px_rgba(0,0,0,0.1)] active:translate-y-1 active:shadow-none transition-all"
         >
-          NEXT
+          LANJUT
         </Button>
       </div>
     </main>
