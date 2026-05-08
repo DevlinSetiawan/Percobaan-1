@@ -33,14 +33,13 @@ export default function ActivitiesPage() {
           <Button 
             variant="outline" 
             size="icon" 
-            className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white border-[6px] border-primary shadow-[0_6px_0px_rgba(0,0,0,0.1)] hover:scale-110 active:scale-90 transition-all"
-            onClick={() => speechService.speak("Beranda")}
+            className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white border-[6px] border-primary shadow-[0_6px_0px_rgba(0,0,0,0.1)] hover:scale-110 active:scale-95 transition-all"
           >
             <Home className="w-6 h-6 md:w-10 md:h-10 text-primary" />
           </Button>
         </Link>
         
-        <h1 className="text-2xl md:text-4xl font-black drop-shadow-[0_4px_0px_rgba(0,0,0,0.1)] uppercase tracking-tighter text-center flex flex-col md:flex-row justify-center items-center gap-y-4 md:gap-x-12">
+        <h1 className="text-xl md:text-3xl font-black drop-shadow-[0_4px_0px_rgba(0,0,0,0.1)] uppercase tracking-tighter text-center flex flex-col md:flex-row justify-center items-center gap-y-2 md:gap-x-8">
           <div className="flex gap-1 cursor-pointer" onClick={() => speechService.speak("Aktivitas")}>
             <span className="text-[#FF5C5C] text-kids-outline">A</span>
             <span className="text-[#FFAE42] text-kids-outline">K</span>
@@ -80,11 +79,11 @@ export default function ActivitiesPage() {
               <div className={`${colorClass} rounded-[1.5rem] md:rounded-[2rem] p-3 md:p-4 border-[5px] md:border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.1)] transition-all group-hover:scale-105 active:scale-95 aspect-square relative`}>
                 <div className="bg-white rounded-[1rem] md:rounded-[1.2rem] w-full h-full p-2 relative border-4 border-black/5 flex items-center justify-center overflow-hidden">
                   <div className="w-full h-full bg-slate-50 rounded-[0.8rem] md:rounded-[1rem] border-4 border-dashed border-slate-200 flex items-center justify-center floating">
-                    <span className="text-slate-300 font-black text-sm md:text-lg uppercase tracking-widest">FOTO</span>
+                    <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest">FOTO</span>
                   </div>
                 </div>
               </div>
-              <p className="mt-3 font-black text-slate-800 text-lg md:text-xl uppercase text-center tracking-tight text-kids-shadow leading-none">
+              <p className="mt-2 font-black text-slate-800 text-sm md:text-lg uppercase text-center tracking-tight text-kids-shadow leading-none">
                 {activity.title}
               </p>
             </Link>
