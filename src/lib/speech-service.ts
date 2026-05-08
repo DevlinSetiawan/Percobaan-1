@@ -2,9 +2,9 @@
 'use client';
 
 /**
- * Layanan suara yang 100% gratis menggunakan Web Speech API bawaan perangkat.
- * Tidak menggunakan token Gemini atau API eksternal sehingga tidak ada limit kuota.
- * Dioptimalkan untuk suara bahasa Indonesia yang ramah anak.
+ * Layanan suara yang 100% gratis menggunakan Web Speech API.
+ * Dioptimalkan untuk mencari suara "Neural" atau "Online" yang kualitasnya 
+ * sangat manusiawi (mirip AI) tanpa menggunakan token.
  */
 class SpeechService {
   private synth: SpeechSynthesis | null = null;
@@ -17,31 +17,64 @@ class SpeechService {
   }
 
   /**
-   * Mengucapkan teks menggunakan suara sistem yang dioptimalkan.
-   * @param text Kalimat yang ingin diucapkan.
-   * @param onEnd Callback saat suara selesai.
+   * Mencari suara terbaik yang tersedia di perangkat.
+   * Mengutamakan suara 'Neural' atau 'Natural' dari browser.
+   */
+  private getBestVoice(): SpeechSynthesisVoice | null {
+    if (!this.synth) return null;
+    const voices = this.synth.getVoices();
+    
+    // Cari suara Indonesia (id-ID)
+    const idVoices = voices.filter(v => v.lang.includes('id-ID') || v.lang.includes('id_ID'));
+
+    // Prioritas 1: Suara Microsoft Online (Sangat Manusiawi, tersedia di Edge/Chrome)
+    const neuralVoice = idVoices.find(v => v.name.toLowerCase().includes('online') || v.name.toLowerCase().includes('natural'));
+    if (neuralVoice) return neuralVoice;
+
+    // Prioritas 2: Suara Google (Kualitas sedang)
+    const googleVoice = idVoices.find(v => v.name.toLowerCase().includes('google'));
+    if (googleVoice) return googleVoice;
+
+    // Prioritas 3: Suara sistem apa saja yang tersedia
+    return idVoices[0] || null;
+  }
+
+  /**
+   * Mengucapkan teks dengan pengaturan yang ceria.
    */
   speak(text: string, onEnd?: () => void) {
     if (!this.synth) return;
 
-    // Hentikan suara yang sedang berjalan
     this.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    
-    // Konfigurasi agar suara lebih ramah anak (ceria)
-    utterance.lang = 'id-ID';
-    utterance.pitch = 1.2; // Sedikit lebih tinggi agar terdengar ceria/anak-anak
-    utterance.rate = 0.9;  // Sedikit lebih lambat agar jelas didengar anak
-    utterance.volume = 1.0;
-
-    // Mencoba mencari suara Indonesia terbaik yang tersedia di perangkat
-    const voices = this.synth.getVoices();
-    const idVoice = voices.find(v => v.lang.includes('id-ID') || v.lang.includes('id_ID'));
-    
-    if (idVoice) {
-      utterance.voice = idVoice;
+    // Web Speech API kadang butuh dipicu getVoices() dulu
+    if (this.synth.getVoices().length === 0) {
+      this.synth.onvoiceschanged = () => this.executeSpeak(text, onEnd);
+    } else {
+      this.executeSpeak(text, onEnd);
     }
+  }
+
+  private executeSpeak(text: string, onEnd?: () => void) {
+    if (!this.synth) return;
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    const bestVoice = this.getBestVoice();
+
+    if (bestVoice) {
+      utterance.voice = bestVoice;
+      // Jika menggunakan suara Neural/Online, pitch 1.0 biasanya sudah bagus.
+      // Jika suara sistem biasa, kita naikkan pitch-nya.
+      const isNeural = bestVoice.name.toLowerCase().includes('online') || bestVoice.name.toLowerCase().includes('natural');
+      utterance.pitch = isNeural ? 1.05 : 1.2;
+      utterance.rate = isNeural ? 0.95 : 0.9;
+    } else {
+      utterance.lang = 'id-ID';
+      utterance.pitch = 1.2;
+      utterance.rate = 0.9;
+    }
+
+    utterance.volume = 1.0;
 
     if (onEnd) {
       utterance.onend = onEnd;
@@ -51,9 +84,6 @@ class SpeechService {
     this.synth.speak(utterance);
   }
 
-  /**
-   * Menghentikan suara yang sedang berjalan.
-   */
   cancel() {
     if (this.synth) {
       this.synth.cancel();
