@@ -2,14 +2,12 @@
 "use client";
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AudioPlayerButton from '@/components/AudioPlayerButton';
 import { getActivityById, getNextActivity, getPreviousActivity } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function ActivityDetailPage() {
   const params = useParams();
@@ -18,8 +16,6 @@ export default function ActivityDetailPage() {
   const activity = getActivityById(id);
   const nextActivity = getNextActivity(id);
   const prevActivity = getPreviousActivity(id);
-
-  const imageData = PlaceHolderImages.find(img => img.id === activity?.image_path);
 
   if (!activity) {
     return (
@@ -58,20 +54,9 @@ export default function ActivityDetailPage() {
           onClick={handlePlaySound}
         >
           <div className="bg-white rounded-[2rem] md:rounded-[3rem] p-3 md:p-5 w-full h-full border-[6px] md:border-[10px] border-white shadow-2xl flex items-center justify-center overflow-hidden">
-             {imageData ? (
-               <Image 
-                 src={imageData.imageUrl} 
-                 alt={activity.title}
-                 width={600}
-                 height={600}
-                 className="w-full h-full object-cover rounded-[1.5rem] md:rounded-[2rem]"
-                 data-ai-hint={imageData.imageHint}
-               />
-             ) : (
-               <div className="w-full h-full bg-slate-50 rounded-[1.5rem] border-4 border-dashed border-slate-200 flex items-center justify-center">
-                  <span className="text-slate-300 font-black text-sm md:text-xl uppercase tracking-widest">FOTO</span>
-               </div>
-             )}
+             <div className="w-full h-full bg-slate-50 rounded-[1.5rem] md:rounded-[2rem] border-4 border-dashed border-slate-200 flex items-center justify-center">
+                <span className="text-slate-300 font-black text-2xl md:text-4xl uppercase tracking-widest text-kids-pop">FOTO</span>
+             </div>
           </div>
         </div>
       </div>

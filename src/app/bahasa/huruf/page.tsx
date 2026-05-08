@@ -3,17 +3,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Home, ChevronLeft, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { HURUF_ALFABET } from '@/lib/bahasa-data';
 import { speechService } from '@/lib/speech-service';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function HurufPage() {
   const [index, setIndex] = useState(0);
   const item = HURUF_ALFABET[index];
-  const imageData = PlaceHolderImages.find(img => img.id === item.imageId);
 
   const handlePlay = () => {
     speechService.speak(`${item.huruf}. ${item.kata}`);
@@ -55,18 +52,7 @@ export default function HurufPage() {
           </div>
           
           <div className="w-full aspect-square relative bg-slate-50 rounded-[1.2rem] border-2 border-dashed border-slate-200 overflow-hidden mb-1 shadow-inner flex items-center justify-center">
-            {imageData ? (
-              <Image 
-                src={imageData.imageUrl} 
-                alt={item.kata}
-                width={400}
-                height={400}
-                className="w-full h-full object-cover rounded-[1rem]"
-                data-ai-hint={imageData.imageHint}
-              />
-            ) : (
-              <span className="text-slate-300 font-black text-xl uppercase tracking-widest text-kids-pop">FOTO</span>
-            )}
+             <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest text-kids-pop">FOTO</span>
           </div>
 
           <h2 className="text-xl md:text-2xl font-black text-slate-800 uppercase tracking-tight text-center text-kids-shadow">
