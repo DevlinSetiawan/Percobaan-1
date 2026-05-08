@@ -1,10 +1,10 @@
-
 "use client";
 
 import { useState, useEffect, useRef } from "react";
 import { Volume2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { generateActivityAudio } from "@/ai/flows/generate-activity-audio";
+import { audioCache } from "@/lib/audio-cache";
 
 interface AudioPlayerButtonProps {
   title: string;
@@ -13,27 +13,44 @@ interface AudioPlayerButtonProps {
 export default function AudioPlayerButton({ title }: AudioPlayerButtonProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [audioUri, setAudioUri] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Pre-fetch audio on mount or title change
   useEffect(() => {
     const preload = async () => {
+      // Cek cache dulu
+      const cachedAudio = audioCache.get(title);
+      if (cachedAudio) {
+        initAudio(cachedAudio);
+        return;
+      }
+
       setIsLoading(true);
       try {
         const result = await generateActivityAudio(title);
-        setAudioUri(result.audioDataUri);
-        const audio = new Audio(result.audioDataUri);
-        audio.onplay = () => setIsPlaying(true);
-        audio.onended = () => setIsPlaying(false);
-        audioRef.current = audio;
+        audioCache.set(title, result.audioDataUri);
+        initAudio(result.audioDataUri);
       } catch (error) {
         console.error("Failed to preload audio:", error);
       } finally {
         setIsLoading(false);
       }
     };
+
+    const initAudio = (uri: string) => {
+      const audio = new Audio(uri);
+      audio.onplay = () => setIsPlaying(true);
+      audio.onended = () => setIsPlaying(false);
+      audioRef.current = audio;
+    };
+
     preload();
+
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
   }, [title]);
 
   const handlePlayAudio = async () => {
@@ -41,10 +58,10 @@ export default function AudioPlayerButton({ title }: AudioPlayerButtonProps) {
       audioRef.current.currentTime = 0;
       await audioRef.current.play();
     } else if (!isLoading) {
-      // Fallback if not loaded
       setIsLoading(true);
       try {
         const result = await generateActivityAudio(title);
+        audioCache.set(title, result.audioDataUri);
         const audio = new Audio(result.audioDataUri);
         audio.onplay = () => setIsPlaying(true);
         audio.onended = () => setIsPlaying(false);

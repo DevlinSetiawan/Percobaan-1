@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -7,6 +6,7 @@ import { Home, RefreshCw, Volume2, Loader2, CheckCircle2, XCircle } from 'lucide
 import { Button } from '@/components/ui/button';
 import { ACTIVITIES, Activity } from '@/lib/data';
 import { generateActivityAudio } from "@/ai/flows/generate-activity-audio";
+import { audioCache } from '@/lib/audio-cache';
 
 export default function QuizPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -27,24 +27,35 @@ export default function QuizPage() {
     setOptions(selectedOptions.sort(() => 0.5 - Math.random()));
   }, [currentActivity]);
 
-  // Pre-fetch audio as soon as question changes
+  // Pre-fetch audio as soon as question changes with Cache Check
   useEffect(() => {
     if (!quizFinished && currentActivity) {
+      const promptText = currentActivity.quiz_prompt;
+      const cached = audioCache.get(promptText);
+
+      if (cached) {
+        setPreloadedAudio(cached);
+        const audio = new Audio(cached);
+        audioRef.current = audio;
+        audio.play().catch(e => console.log("Auto-play blocked by browser"));
+        return;
+      }
+
       setPreloadedAudio(null);
       setIsLoadingAudio(true);
       
       const fetchAudio = async () => {
         try {
-          const result = await generateActivityAudio(currentActivity.quiz_prompt);
+          const result = await generateActivityAudio(promptText);
+          audioCache.set(promptText, result.audioDataUri);
           setPreloadedAudio(result.audioDataUri);
           setIsLoadingAudio(false);
           
-          // Auto-play immediately when preloaded
           const audio = new Audio(result.audioDataUri);
           audioRef.current = audio;
           await audio.play();
         } catch (error) {
-          console.error("Failed to preload audio:", error);
+          console.error("Failed to preload quiz audio:", error);
           setIsLoadingAudio(false);
         }
       };
@@ -73,6 +84,7 @@ export default function QuizPage() {
       setIsLoadingAudio(true);
       try {
         const result = await generateActivityAudio(currentActivity.quiz_prompt);
+        audioCache.set(currentActivity.quiz_prompt, result.audioDataUri);
         setPreloadedAudio(result.audioDataUri);
         const audio = new Audio(result.audioDataUri);
         audioRef.current = audio;
