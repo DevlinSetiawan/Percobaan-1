@@ -1,52 +1,64 @@
 {
   "placeholderImages": [
     {
+      "id": "minum",
+      "description": "Anak minum air",
+      "imageUrl": "",
+      "imageHint": "child drinking"
+    },
+    {
       "id": "makan",
       "description": "Anak makan sehat",
       "imageUrl": "",
-      "imageHint": ""
+      "imageHint": "child eating"
     },
     {
       "id": "mandi",
       "description": "Waktunya mandi",
       "imageUrl": "",
-      "imageHint": ""
+      "imageHint": "child bathing"
     },
     {
       "id": "sikat-gigi",
       "description": "Sikat gigi bersih",
       "imageUrl": "",
-      "imageHint": ""
+      "imageHint": "brushing teeth"
     },
     {
       "id": "tidur",
       "description": "Selamat tidur",
       "imageUrl": "",
-      "imageHint": ""
+      "imageHint": "child sleeping"
     },
     {
       "id": "belajar",
-      "description": "Ayo belajar",
+      "description": "Ayo belajar buku",
       "imageUrl": "",
-      "imageHint": ""
+      "imageHint": "child book"
     },
     {
       "id": "berpakaian",
       "description": "Pakai baju sendiri",
       "imageUrl": "",
-      "imageHint": ""
+      "imageHint": "dressing up"
     },
     {
-      "id": "berdoa",
-      "description": "Waktunya berdoa",
+      "id": "cuci-tangan",
+      "description": "Cuci tangan bersih",
       "imageUrl": "",
-      "imageHint": ""
+      "imageHint": "washing hands"
+    },
+    {
+      "id": "pakai-sepatu",
+      "description": "Pakai sepatu",
+      "imageUrl": "",
+      "imageHint": "child shoes"
     },
     {
       "id": "merapikan-mainan",
       "description": "Merapikan mainan",
       "imageUrl": "",
-      "imageHint": ""
+      "imageHint": "tidy toys"
     }
   ]
 }
