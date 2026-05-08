@@ -3,12 +3,10 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Home, ChevronLeft, Volume2, ChevronRight, CheckCircle2, ListOrdered } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { KALIMAT_MATERI, KalimatMateri } from '@/lib/bahasa-data';
 import { speechService } from '@/lib/speech-service';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function MembacaKalimatPage() {
   const [index, setIndex] = useState(0);
@@ -105,21 +103,8 @@ export default function MembacaKalimatPage() {
             className="bg-white rounded-[2.5rem] p-6 md:p-8 border-[8px] border-[#F5A623] shadow-xl w-full flex flex-col items-center gap-6 relative cursor-pointer"
             onClick={handlePlay}
           >
-            <div className="w-full max-w-[300px] aspect-video relative bg-slate-50 rounded-[1.5rem] border-[4px] border-dashed border-slate-200 overflow-hidden shadow-inner floating">
-              {(() => {
-                const img = PlaceHolderImages.find(p => p.id === item.imageId);
-                return img ? (
-                  <Image 
-                    src={img.imageUrl} 
-                    alt={item.kalimat} 
-                    fill 
-                    className="object-cover" 
-                    data-ai-hint={img.imageHint}
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-slate-300 font-bold">GAMBAR</div>
-                );
-              })()}
+            <div className="w-full max-w-[300px] aspect-video relative bg-slate-50 rounded-[1.5rem] border-[4px] border-dashed border-slate-200 overflow-hidden shadow-inner flex items-center justify-center floating">
+              <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest text-kids-pop">FOTO</span>
             </div>
 
             <h2 className="text-2xl md:text-4xl font-black text-slate-800 text-center leading-tight tracking-tight px-2 text-kids-shadow">

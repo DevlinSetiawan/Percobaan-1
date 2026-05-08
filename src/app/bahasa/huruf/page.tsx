@@ -3,12 +3,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Home, ChevronLeft, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { HURUF_ALFABET } from '@/lib/bahasa-data';
 import { speechService } from '@/lib/speech-service';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function HurufPage() {
   const [index, setIndex] = useState(0);
@@ -25,8 +23,6 @@ export default function HurufPage() {
   const prev = () => {
     setIndex((prev) => (prev - 1 + HURUF_ALFABET.length) % HURUF_ALFABET.length);
   };
-
-  const image = PlaceHolderImages.find(p => p.id === item.imageId);
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-between p-4 md:p-6 relative overflow-hidden">
@@ -55,18 +51,8 @@ export default function HurufPage() {
             {item.huruf}
           </div>
           
-          <div className="w-full aspect-square relative bg-slate-50 rounded-[1.2rem] border-2 border-dashed border-slate-200 overflow-hidden mb-1 shadow-inner">
-            {image ? (
-              <Image 
-                src={image.imageUrl} 
-                alt={item.kata} 
-                fill 
-                className="object-cover" 
-                data-ai-hint={image.imageHint}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-slate-300 font-bold">{item.kata}</div>
-            )}
+          <div className="w-full aspect-square relative bg-slate-50 rounded-[1.2rem] border-2 border-dashed border-slate-200 overflow-hidden mb-1 shadow-inner flex items-center justify-center">
+            <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest text-kids-pop">FOTO</span>
           </div>
 
           <h2 className="text-xl md:text-2xl font-black text-slate-800 uppercase tracking-tight text-center text-kids-shadow">
