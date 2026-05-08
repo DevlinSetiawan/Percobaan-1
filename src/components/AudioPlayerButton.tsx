@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Volume2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { generateActivityAudio } from "@/ai/flows/generate-activity-audio";
@@ -13,29 +13,48 @@ interface AudioPlayerButtonProps {
 export default function AudioPlayerButton({ title }: AudioPlayerButtonProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [audioUri, setAudioUri] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Pre-fetch audio on mount or title change
+  useEffect(() => {
+    const preload = async () => {
+      setIsLoading(true);
+      try {
+        const result = await generateActivityAudio(title);
+        setAudioUri(result.audioDataUri);
+        const audio = new Audio(result.audioDataUri);
+        audio.onplay = () => setIsPlaying(true);
+        audio.onended = () => setIsPlaying(false);
+        audioRef.current = audio;
+      } catch (error) {
+        console.error("Failed to preload audio:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    preload();
+  }, [title]);
 
   const handlePlayAudio = async () => {
-    if (isLoading) return;
-    
-    setIsLoading(true);
-    try {
-      const result = await generateActivityAudio(title);
-      const audio = new Audio(result.audioDataUri);
-      
-      audio.onplay = () => {
-        setIsPlaying(true);
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0;
+      await audioRef.current.play();
+    } else if (!isLoading) {
+      // Fallback if not loaded
+      setIsLoading(true);
+      try {
+        const result = await generateActivityAudio(title);
+        const audio = new Audio(result.audioDataUri);
+        audio.onplay = () => setIsPlaying(true);
+        audio.onended = () => setIsPlaying(false);
+        audioRef.current = audio;
+        await audio.play();
+      } catch (error) {
+        console.error("Failed to play audio:", error);
+      } finally {
         setIsLoading(false);
-      };
-      
-      audio.onended = () => {
-        setIsPlaying(false);
-      };
-
-      await audio.play();
-    } catch (error) {
-      console.error("Failed to play audio:", error);
-      setIsLoading(false);
-      setIsPlaying(false);
+      }
     }
   };
 

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { Home, RefreshCw, Volume2, Loader2, CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -15,8 +15,10 @@ export default function QuizPage() {
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
   const [score, setScore] = useState(0);
   const [quizFinished, setQuizFinished] = useState(false);
+  const [preloadedAudio, setPreloadedAudio] = useState<string | null>(null);
 
   const currentActivity = ACTIVITIES[currentQuestionIndex];
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const generateOptions = useCallback(() => {
     const others = ACTIVITIES.filter(a => a.id !== currentActivity.id);
@@ -25,28 +27,63 @@ export default function QuizPage() {
     setOptions(selectedOptions.sort(() => 0.5 - Math.random()));
   }, [currentActivity]);
 
-  const playPrompt = useCallback(async () => {
-    if (!currentActivity || isLoadingAudio) return;
-    setIsLoadingAudio(true);
-    try {
-      const result = await generateActivityAudio(currentActivity.quiz_prompt);
-      const audio = new Audio(result.audioDataUri);
-      audio.onended = () => setIsLoadingAudio(false);
-      await audio.play();
-    } catch (error) {
-      console.error("Failed to play prompt:", error);
-      setIsLoadingAudio(false);
+  // Pre-fetch audio as soon as question changes
+  useEffect(() => {
+    if (!quizFinished && currentActivity) {
+      setPreloadedAudio(null);
+      setIsLoadingAudio(true);
+      
+      const fetchAudio = async () => {
+        try {
+          const result = await generateActivityAudio(currentActivity.quiz_prompt);
+          setPreloadedAudio(result.audioDataUri);
+          setIsLoadingAudio(false);
+          
+          // Auto-play immediately when preloaded
+          const audio = new Audio(result.audioDataUri);
+          audioRef.current = audio;
+          await audio.play();
+        } catch (error) {
+          console.error("Failed to preload audio:", error);
+          setIsLoadingAudio(false);
+        }
+      };
+      
+      fetchAudio();
     }
-  }, [currentActivity, isLoadingAudio]);
+  }, [currentQuestionIndex, quizFinished, currentActivity]);
 
   useEffect(() => {
     if (!quizFinished) {
       generateOptions();
-      // Auto play prompt after a short delay
-      const timer = setTimeout(() => playPrompt(), 800);
-      return () => clearTimeout(timer);
     }
-  }, [currentQuestionIndex, quizFinished, generateOptions, playPrompt]);
+  }, [currentQuestionIndex, quizFinished, generateOptions]);
+
+  const playPrompt = useCallback(async () => {
+    if (preloadedAudio) {
+      if (audioRef.current) {
+        audioRef.current.currentTime = 0;
+        await audioRef.current.play();
+      } else {
+        const audio = new Audio(preloadedAudio);
+        audioRef.current = audio;
+        await audio.play();
+      }
+    } else if (!isLoadingAudio) {
+      setIsLoadingAudio(true);
+      try {
+        const result = await generateActivityAudio(currentActivity.quiz_prompt);
+        setPreloadedAudio(result.audioDataUri);
+        const audio = new Audio(result.audioDataUri);
+        audioRef.current = audio;
+        await audio.play();
+        setIsLoadingAudio(false);
+      } catch (error) {
+        console.error("Failed to play prompt:", error);
+        setIsLoadingAudio(false);
+      }
+    }
+  }, [currentActivity, isLoadingAudio, preloadedAudio]);
 
   const handleOptionClick = (activity: Activity) => {
     if (feedback !== null) return;
@@ -73,6 +110,7 @@ export default function QuizPage() {
     setScore(0);
     setQuizFinished(false);
     setFeedback(null);
+    setPreloadedAudio(null);
   };
 
   if (quizFinished) {
