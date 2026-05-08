@@ -3,10 +3,12 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Home, RefreshCw, Volume2, CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ACTIVITIES, Activity } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function QuizPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -131,6 +133,7 @@ export default function QuizPage() {
 
       <div className="grid grid-cols-2 gap-4 md:gap-8 w-full max-w-3xl z-10 mb-8">
         {options.map((option) => {
+          const imageData = PlaceHolderImages.find(img => img.id === option.image_path);
           return (
             <button
               key={option.id}
@@ -142,8 +145,18 @@ export default function QuizPage() {
                 hover:border-primary/30
               `}
             >
-              <div className="aspect-square bg-slate-50 rounded-[1.5rem] border-2 border-dashed border-slate-200 flex items-center justify-center overflow-hidden">
-                 <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest text-kids-pop">FOTO</span>
+              <div className="aspect-square bg-slate-50 rounded-[1.5rem] border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
+                 {imageData ? (
+                   <Image 
+                     src={imageData.imageUrl}
+                     alt={imageData.description}
+                     fill
+                     className="object-cover"
+                     data-ai-hint={imageData.imageHint}
+                   />
+                 ) : (
+                   <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest text-kids-pop">FOTO</span>
+                 )}
               </div>
               {feedback === 'correct' && option.id === currentActivity.id && (
                 <div className="absolute inset-0 flex items-center justify-center bg-[#7ED321]/20 rounded-[1.5rem]">

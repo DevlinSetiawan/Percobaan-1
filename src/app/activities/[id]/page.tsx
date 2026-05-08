@@ -2,12 +2,14 @@
 "use client";
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import AudioPlayerButton from '@/components/AudioPlayerButton';
 import { getActivityById, getNextActivity, getPreviousActivity } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function ActivityDetailPage() {
   const params = useParams();
@@ -33,6 +35,8 @@ export default function ActivityDetailPage() {
     speechService.speak(activity.title);
   };
 
+  const imageData = PlaceHolderImages.find(img => img.id === activity.image_path);
+
   return (
     <main className="min-h-screen flex flex-col items-center justify-between p-4 md:p-6 relative overflow-hidden">
       <div className="bg-pattern" />
@@ -54,8 +58,18 @@ export default function ActivityDetailPage() {
           onClick={handlePlaySound}
         >
           <div className="bg-white rounded-[2rem] md:rounded-[3rem] p-3 md:p-5 w-full h-full border-[6px] md:border-[10px] border-white shadow-2xl flex items-center justify-center overflow-hidden">
-             <div className="w-full h-full bg-slate-50 rounded-[1.5rem] md:rounded-[2rem] border-4 border-dashed border-slate-200 flex items-center justify-center">
-                <span className="text-slate-300 font-black text-2xl md:text-4xl uppercase tracking-widest text-kids-pop">FOTO</span>
+             <div className="w-full h-full bg-slate-50 rounded-[1.5rem] md:rounded-[2rem] border-4 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
+                {imageData ? (
+                  <Image 
+                    src={imageData.imageUrl}
+                    alt={imageData.description}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={imageData.imageHint}
+                  />
+                ) : (
+                  <span className="text-slate-300 font-black text-2xl md:text-4xl uppercase tracking-widest text-kids-pop">FOTO</span>
+                )}
              </div>
           </div>
         </div>
@@ -85,7 +99,7 @@ export default function ActivityDetailPage() {
             <Button 
               variant="outline" 
               size="icon" 
-              className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-white border-[4px] md:border-[6px] border-[#F8B400] shadow-lg hover:scale-110 active:scale-90 transition-all"
+              className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-white border-[4px] md:border-[6px] border-[#F8B400] shadow-lg hover:scale-110 active:scale-95 transition-all"
             >
               <Home className="w-5 h-5 md:w-8 md:h-8 text-[#F8B400]" />
             </Button>

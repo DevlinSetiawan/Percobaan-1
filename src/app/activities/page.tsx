@@ -2,10 +2,12 @@
 "use client";
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ACTIVITIES } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const COLORS = [
   'bg-[#F8B400]', // Yellow
@@ -64,6 +66,7 @@ export default function ActivitiesPage() {
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-8 w-full max-w-4xl px-4 mb-20 z-10">
         {ACTIVITIES.map((activity, index) => {
           const colorClass = COLORS[index % COLORS.length];
+          const imageData = PlaceHolderImages.find(img => img.id === activity.image_path);
           
           return (
             <Link 
@@ -74,8 +77,18 @@ export default function ActivitiesPage() {
             >
               <div className={`${colorClass} rounded-[1.5rem] md:rounded-[2rem] p-3 md:p-4 border-[5px] md:border-[6px] border-white shadow-xl transition-all group-hover:scale-105 active:scale-95 aspect-square relative`}>
                 <div className="bg-white rounded-[1rem] md:rounded-[1.2rem] w-full h-full p-1 relative overflow-hidden border-2 border-black/5">
-                    <div className="w-full h-full bg-slate-50 rounded-[0.8rem] border-2 border-dashed border-slate-200 flex items-center justify-center">
-                      <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest text-kids-pop">FOTO</span>
+                    <div className="w-full h-full bg-slate-50 rounded-[0.8rem] border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
+                      {imageData ? (
+                        <Image 
+                          src={imageData.imageUrl}
+                          alt={imageData.description}
+                          fill
+                          className="object-cover"
+                          data-ai-hint={imageData.imageHint}
+                        />
+                      ) : (
+                        <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest text-kids-pop">FOTO</span>
+                      )}
                     </div>
                 </div>
               </div>
