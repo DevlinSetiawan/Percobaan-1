@@ -8,7 +8,7 @@ export default function Home() {
       
       {/* Header with Colorful Text and Strong Outline */}
       <div className="flex flex-col items-center mb-6 md:mb-10 mt-4 z-10">
-        <h1 className="text-3xl md:text-6xl font-black uppercase tracking-tight text-center leading-none text-kids-outline">
+        <h1 className="text-2xl md:text-5xl font-black uppercase tracking-tight text-center leading-none text-kids-outline">
           <div className="flex gap-2 justify-center">
             <span className="text-[#FF5C5C]">B</span>
             <span className="text-[#FFAE42]">E</span>
@@ -36,28 +36,28 @@ export default function Home() {
           <div className="bg-[#5FB1E8] rounded-[2rem] p-4 md:p-5 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.15)] transition-all hover:scale-105 active:scale-95 flex flex-col items-center h-full">
             <div className="bg-white rounded-[1.5rem] p-2 w-full aspect-square max-w-[140px] md:max-w-none relative mb-3 overflow-hidden border-4 border-[#487EB0]/20 flex items-center justify-center">
               <div className="w-full h-full bg-slate-50 rounded-[1rem] border-4 border-dashed border-slate-200 flex items-center justify-center floating">
-                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest">FOTO</span>
+                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center">FOTO<br/>HARIAN</span>
               </div>
             </div>
             <div className="flex-grow flex items-center justify-center">
               <h2 className="text-xl md:text-2xl font-black text-white uppercase text-center leading-tight tracking-tight text-kids-shadow">
-                ACTIVITY<br />DAILY
+                AKTIVITAS<br />HARIAN
               </h2>
             </div>
           </div>
         </Link>
 
         {/* Bahasa */}
-        <Link href="#" className="group h-full">
+        <Link href="/bahasa" className="group h-full">
           <div className="bg-[#F5A623] rounded-[2rem] p-4 md:p-5 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.15)] transition-all hover:scale-105 active:scale-95 flex flex-col items-center h-full">
             <div className="bg-white rounded-[1.5rem] p-2 w-full aspect-square max-w-[140px] md:max-w-none relative mb-3 overflow-hidden border-4 border-[#FFAE42]/20 flex items-center justify-center">
               <div className="w-full h-full bg-slate-50 rounded-[1rem] border-4 border-dashed border-slate-200 flex items-center justify-center floating">
-                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest">FOTO</span>
+                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center">FOTO<br/>BAHASA</span>
               </div>
             </div>
             <div className="flex-grow flex items-center justify-center">
               <h2 className="text-xl md:text-2xl font-black text-white uppercase text-center leading-tight tracking-tight text-kids-shadow">
-                BAHASA
+                BELAJAR<br/>BAHASA
               </h2>
             </div>
           </div>
@@ -68,12 +68,12 @@ export default function Home() {
           <div className="bg-[#7ED321] rounded-[2rem] p-4 md:p-5 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.15)] transition-all hover:scale-105 active:scale-95 flex flex-col items-center h-full">
             <div className="bg-white rounded-[1.5rem] p-2 w-full aspect-square max-w-[140px] md:max-w-none relative mb-3 overflow-hidden border-4 border-[#4CD137]/20 flex items-center justify-center">
               <div className="w-full h-full bg-slate-50 rounded-[1rem] border-4 border-dashed border-slate-200 flex items-center justify-center floating">
-                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest">FOTO</span>
+                <span className="text-slate-300 font-black text-lg md:text-xl uppercase tracking-widest text-center">FOTO<br/>KUIS</span>
               </div>
             </div>
             <div className="flex-grow flex items-center justify-center">
               <h2 className="text-xl md:text-2xl font-black text-white uppercase text-center leading-tight tracking-tight text-kids-shadow">
-                KUIS
+                MAIN<br/>KUIS
               </h2>
             </div>
           </div>
