@@ -10,7 +10,7 @@ const MODULES = [
   { id: 'huruf', title: 'ABC CERIA', icon: Type, color: 'bg-[#FF5C5C]', path: '/bahasa/huruf', desc: 'Kenal Huruf' },
   { id: 'mengeja', title: 'EJA AJAIB', icon: SpellCheck, color: 'bg-[#5FB1E8]', path: '/bahasa/mengeja', desc: 'Belajar Eja' },
   { id: 'kata', title: 'KATA PINTAR', icon: BookOpen, color: 'bg-[#7ED321]', path: '/bahasa/kata', desc: 'Tebak Kata' },
-  { id: 'kalimat', title: 'CERITA SERU', icon: MessageCircle, color: 'bg-[#F5A623]', path: '/bahasa/kalimat', desc: 'Baca Kalimat' },
+  { id: 'kalimat', title: 'KALIMAT PINTAR', icon: MessageCircle, color: 'bg-[#F5A623]', path: '/bahasa/kalimat', desc: 'Baca Kalimat' },
 ];
 
 export default function BahasaPage() {

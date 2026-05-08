@@ -1,64 +1,76 @@
 {
   "placeholderImages": [
     {
+      "id": "bangun",
+      "description": "Anak bangun tidur",
+      "imageUrl": "https://picsum.photos/seed/bangun/600/400",
+      "imageHint": "waking up"
+    },
+    {
       "id": "minum",
       "description": "Anak minum air",
-      "imageUrl": "",
+      "imageUrl": "https://picsum.photos/seed/minum/600/400",
       "imageHint": "child drinking"
     },
     {
       "id": "makan",
       "description": "Anak makan sehat",
-      "imageUrl": "",
+      "imageUrl": "https://picsum.photos/seed/makan/600/400",
       "imageHint": "child eating"
     },
     {
       "id": "mandi",
       "description": "Waktunya mandi",
-      "imageUrl": "",
+      "imageUrl": "https://picsum.photos/seed/mandi/600/400",
       "imageHint": "child bathing"
     },
     {
       "id": "sikat-gigi",
       "description": "Sikat gigi bersih",
-      "imageUrl": "",
+      "imageUrl": "https://picsum.photos/seed/sikat/600/400",
       "imageHint": "brushing teeth"
     },
     {
       "id": "tidur",
       "description": "Selamat tidur",
-      "imageUrl": "",
+      "imageUrl": "https://picsum.photos/seed/tidur/600/400",
       "imageHint": "child sleeping"
     },
     {
-      "id": "belajar",
-      "description": "Ayo belajar buku",
-      "imageUrl": "",
-      "imageHint": "child book"
+      "id": "sekolah",
+      "description": "Pergi ke sekolah",
+      "imageUrl": "https://picsum.photos/seed/sekolah/600/400",
+      "imageHint": "school child"
     },
     {
       "id": "berpakaian",
       "description": "Pakai baju sendiri",
-      "imageUrl": "",
+      "imageUrl": "https://picsum.photos/seed/baju/600/400",
       "imageHint": "dressing up"
     },
     {
       "id": "cuci-tangan",
       "description": "Cuci tangan bersih",
-      "imageUrl": "",
+      "imageUrl": "https://picsum.photos/seed/cuci/600/400",
       "imageHint": "washing hands"
     },
     {
       "id": "pakai-sepatu",
       "description": "Pakai sepatu",
-      "imageUrl": "",
+      "imageUrl": "https://picsum.photos/seed/sepatu/600/400",
       "imageHint": "child shoes"
     },
     {
-      "id": "merapikan-mainan",
-      "description": "Merapikan mainan",
-      "imageUrl": "",
-      "imageHint": "tidy toys"
+      "id": "ayunan",
+      "description": "Main ayunan",
+      "imageUrl": "https://picsum.photos/seed/ayunan/600/400",
+      "imageHint": "child swing"
+    },
+    {
+      "id": "bola",
+      "description": "Main bola",
+      "imageUrl": "https://picsum.photos/seed/bola/600/400",
+      "imageHint": "bouncing ball"
     }
   ]
 }
