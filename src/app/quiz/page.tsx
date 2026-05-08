@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
@@ -32,10 +33,8 @@ export default function QuizPage() {
     });
   }, [currentActivity]);
 
-  // Mainkan suara otomatis saat pertanyaan baru muncul
   useEffect(() => {
     if (!quizFinished && currentActivity) {
-      // Delay sedikit agar transisi halaman selesai
       const timer = setTimeout(() => {
         playPrompt();
       }, 500);
@@ -56,8 +55,8 @@ export default function QuizPage() {
       setFeedback('correct');
       setScore(prev => prev + 1);
       
-      // Ucapkan pujian
-      speechService.speak("Hebat! Kamu Pintar!");
+      // Ucapkan pujian ramah anak
+      speechService.speak("Pintar sekali!");
 
       setTimeout(() => {
         setFeedback(null);
@@ -69,6 +68,7 @@ export default function QuizPage() {
       }, 2000);
     } else {
       setFeedback('wrong');
+      // Ucapkan instruksi coba lagi
       speechService.speak("Coba lagi ya!");
       setTimeout(() => setFeedback(null), 1500);
     }
@@ -109,7 +109,6 @@ export default function QuizPage() {
     <main className="min-h-screen flex flex-col items-center p-4 md:p-6 relative overflow-hidden">
       <div className="bg-pattern" />
 
-      {/* Header Quiz */}
       <header className="w-full flex justify-between items-center mb-6 z-10">
         <Link href="/">
           <Button variant="outline" size="icon" className="w-12 h-12 rounded-full border-4 border-white bg-white/50">
@@ -127,14 +126,12 @@ export default function QuizPage() {
         </Button>
       </header>
 
-      {/* Prompt Area */}
       <div className="text-center mb-8 z-10 px-4">
         <h2 className="text-2xl md:text-4xl font-black text-slate-800 text-kids-outline uppercase tracking-tight">
           DI MANA GAMBAR {currentActivity?.title}?
         </h2>
       </div>
 
-      {/* Options Grid */}
       <div className="grid grid-cols-2 gap-4 md:gap-8 w-full max-w-3xl z-10 mb-8">
         {options.map((option) => (
           <button
@@ -159,7 +156,6 @@ export default function QuizPage() {
         ))}
       </div>
 
-      {/* Feedback Pop */}
       {feedback === 'wrong' && (
         <div className="fixed bottom-10 animate-bounce-soft z-50">
            <div className="bg-[#D0021B] text-white px-8 py-4 rounded-full font-black text-2xl shadow-2xl flex items-center gap-2">

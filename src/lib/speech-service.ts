@@ -1,8 +1,9 @@
+
 'use client';
 
 /**
  * Layanan suara gratis menggunakan Web Speech API.
- * Tidak menggunakan token AI, gratis selamanya, dan responsif (real-time).
+ * Dioptimalkan untuk suara yang ramah anak.
  */
 class SpeechService {
   private synth: SpeechSynthesis | null = null;
@@ -27,7 +28,7 @@ class SpeechService {
   }
 
   /**
-   * Mengucapkan teks dalam Bahasa Indonesia.
+   * Mengucapkan teks dalam Bahasa Indonesia dengan nada ramah anak.
    * @param text Kalimat yang ingin diucapkan.
    * @param onEnd Callback saat suara selesai.
    */
@@ -40,8 +41,10 @@ class SpeechService {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'id-ID';
     utterance.voice = this.voice;
-    utterance.pitch = 1.2; // Sedikit lebih tinggi agar terdengar ceria untuk anak
-    utterance.rate = 0.9;  // Sedikit lebih lambat agar jelas bagi anak
+    
+    // Penyesuaian ramah anak: Pitch lebih tinggi (ceria) dan rate stabil (jelas)
+    utterance.pitch = 1.4; 
+    utterance.rate = 1.0;  
 
     if (onEnd) {
       utterance.onend = onEnd;
