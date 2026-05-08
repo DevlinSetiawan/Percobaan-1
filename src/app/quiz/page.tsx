@@ -1,26 +1,21 @@
-
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { Home, RefreshCw, Volume2, Loader2, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
+import { Home, RefreshCw, Volume2, CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ACTIVITIES, Activity } from '@/lib/data';
-import { generateActivityAudio } from "@/ai/flows/generate-activity-audio";
-import { audioCache } from '@/lib/audio-cache';
+import { speechService } from '@/lib/speech-service';
 
 export default function QuizPage() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [options, setOptions] = useState<Activity[]>([]);
-  const [isLoadingAudio, setIsLoadingAudio] = useState(false);
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
   const [score, setScore] = useState(0);
   const [quizFinished, setQuizFinished] = useState(false);
-  const [preloadedAudio, setPreloadedAudio] = useState<string | null>(null);
-  const [audioError, setAudioError] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const currentActivity = ACTIVITIES[currentQuestionIndex];
-  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const generateOptions = useCallback(() => {
     const others = ACTIVITIES.filter(a => a.id !== currentActivity.id);
@@ -29,48 +24,24 @@ export default function QuizPage() {
     setOptions(selectedOptions.sort(() => 0.5 - Math.random()));
   }, [currentActivity]);
 
-  const fetchAudio = useCallback(async (promptText: string) => {
-    setAudioError(false);
-    setIsLoadingAudio(true);
-    try {
-      const result = await generateActivityAudio(promptText);
-      audioCache.set(promptText, result.audioDataUri);
-      setPreloadedAudio(result.audioDataUri);
-      
-      const audio = new Audio(result.audioDataUri);
-      audioRef.current = audio;
-      await audio.play().catch(e => console.log("Play failed:", e));
-    } catch (error) {
-      console.error("Failed to fetch quiz audio:", error);
-      setAudioError(true);
-    } finally {
-      setIsLoadingAudio(false);
-    }
-  }, []);
+  const playPrompt = useCallback(() => {
+    if (!currentActivity) return;
+    setIsSpeaking(true);
+    speechService.speak(currentActivity.quiz_prompt, () => {
+      setIsSpeaking(false);
+    });
+  }, [currentActivity]);
 
+  // Mainkan suara otomatis saat pertanyaan baru muncul
   useEffect(() => {
     if (!quizFinished && currentActivity) {
-      const promptText = currentActivity.quiz_prompt;
-      const cached = audioCache.get(promptText);
-
-      if (cached) {
-        setPreloadedAudio(cached);
-        setAudioError(false);
-        const audio = new Audio(cached);
-        audioRef.current = audio;
-        audio.play().catch(e => console.log("Auto-play blocked"));
-        return;
-      }
-
-      setPreloadedAudio(null);
-      // Small delay to prevent hitting quota too fast on rapid question changes
+      // Delay sedikit agar transisi halaman selesai
       const timer = setTimeout(() => {
-        fetchAudio(promptText);
+        playPrompt();
       }, 500);
-      
       return () => clearTimeout(timer);
     }
-  }, [currentQuestionIndex, quizFinished, currentActivity, fetchAudio]);
+  }, [currentQuestionIndex, quizFinished, currentActivity, playPrompt]);
 
   useEffect(() => {
     if (!quizFinished) {
@@ -78,27 +49,16 @@ export default function QuizPage() {
     }
   }, [currentQuestionIndex, quizFinished, generateOptions]);
 
-  const playPrompt = useCallback(async () => {
-    if (preloadedAudio) {
-      if (audioRef.current) {
-        audioRef.current.currentTime = 0;
-        await audioRef.current.play();
-      } else {
-        const audio = new Audio(preloadedAudio);
-        audioRef.current = audio;
-        await audio.play();
-      }
-    } else {
-      fetchAudio(currentActivity.quiz_prompt);
-    }
-  }, [currentActivity, preloadedAudio, fetchAudio]);
-
   const handleOptionClick = (activity: Activity) => {
     if (feedback !== null) return;
 
     if (activity.id === currentActivity.id) {
       setFeedback('correct');
       setScore(prev => prev + 1);
+      
+      // Ucapkan pujian
+      speechService.speak("Hebat! Kamu Pintar!");
+
       setTimeout(() => {
         setFeedback(null);
         if (currentQuestionIndex < ACTIVITIES.length - 1) {
@@ -109,6 +69,7 @@ export default function QuizPage() {
       }, 2000);
     } else {
       setFeedback('wrong');
+      speechService.speak("Coba lagi ya!");
       setTimeout(() => setFeedback(null), 1500);
     }
   };
@@ -118,8 +79,6 @@ export default function QuizPage() {
     setScore(0);
     setQuizFinished(false);
     setFeedback(null);
-    setPreloadedAudio(null);
-    setAudioError(false);
   };
 
   if (quizFinished) {
@@ -162,10 +121,9 @@ export default function QuizPage() {
         </div>
         <Button 
           onClick={playPrompt} 
-          disabled={isLoadingAudio}
-          className={`w-12 h-12 rounded-full border-4 border-white p-0 ${audioError ? 'bg-destructive' : 'bg-primary'}`}
+          className={`w-12 h-12 rounded-full border-4 border-white p-0 bg-primary ${isSpeaking ? 'animate-bounce' : ''}`}
         >
-          {isLoadingAudio ? <Loader2 className="animate-spin" /> : audioError ? <AlertCircle /> : <Volume2 />}
+          <Volume2 />
         </Button>
       </header>
 
@@ -174,9 +132,6 @@ export default function QuizPage() {
         <h2 className="text-2xl md:text-4xl font-black text-slate-800 text-kids-outline uppercase tracking-tight">
           DI MANA GAMBAR {currentActivity?.title}?
         </h2>
-        {audioError && (
-          <p className="text-destructive font-bold text-sm mt-2">Maaf, suara tidak bisa dimuat. Coba lagi nanti ya!</p>
-        )}
       </div>
 
       {/* Options Grid */}
@@ -193,7 +148,7 @@ export default function QuizPage() {
             `}
           >
             <div className="aspect-square bg-slate-50 rounded-[1.5rem] border-4 border-dashed border-slate-200 flex items-center justify-center overflow-hidden">
-               <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest">FOTO</span>
+               <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest">{option.title}</span>
             </div>
             {feedback === 'correct' && option.id === currentActivity.id && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#7ED321]/20 rounded-[2rem]">
