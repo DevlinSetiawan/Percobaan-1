@@ -32,7 +32,7 @@ export default function BahasaPage() {
             <Home className="w-6 h-6 md:w-10 md:h-10 text-primary" />
           </Button>
         </Link>
-        <h1 className="text-2xl md:text-5xl font-black text-white text-kids-outline uppercase tracking-tight text-center">
+        <h1 className="text-2xl md:text-5xl font-black text-white text-kids-outline uppercase tracking-tight text-center leading-tight">
           BELAJAR<br />BAHASA
         </h1>
         <div className="w-12 md:w-16" />
@@ -41,15 +41,15 @@ export default function BahasaPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-4xl z-10 px-4 mb-10">
         {MODULES.map((mod) => (
           <Link key={mod.id} href={mod.path} onClick={() => handleClick(mod.title)}>
-            <div className={`${mod.color} rounded-[2.5rem] p-6 border-[6px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.1)] flex items-center gap-6 hover:scale-105 active:scale-95 transition-all group`}>
-              <div className="bg-white p-4 rounded-3xl border-4 border-black/5 shadow-inner">
-                <mod.icon className="w-10 h-10 md:w-14 md:h-14 text-slate-800" />
+            <div className={`${mod.color} rounded-[2.5rem] p-6 border-[8px] border-white shadow-[0_8px_0px_rgba(0,0,0,0.15)] flex items-center gap-6 hover:scale-105 active:scale-95 transition-all group`}>
+              <div className="bg-white p-4 rounded-3xl border-4 border-black/5 shadow-inner group-hover:rotate-12 transition-transform">
+                <mod.icon className="w-12 h-12 md:w-16 md:h-16 text-slate-800" />
               </div>
               <div className="flex flex-col">
-                <h2 className="text-2xl md:text-3xl font-black text-white text-kids-shadow leading-tight uppercase">
+                <h2 className="text-2xl md:text-4xl font-black text-white text-kids-shadow leading-tight uppercase">
                   {mod.title}
                 </h2>
-                <span className="text-white/80 font-bold text-sm md:text-lg tracking-widest">{mod.desc}</span>
+                <span className="text-white/90 font-bold text-sm md:text-xl tracking-widest uppercase">{mod.desc}</span>
               </div>
             </div>
           </Link>

@@ -32,14 +32,14 @@ export default function MembacaKataPage() {
     
     if (item.id === current.id) {
       setFeedback(true);
-      speechService.speak("Hebat! Kamu benar!");
+      speechService.speak("Pintar sekali!");
       setTimeout(() => {
         setFeedback(null);
         setIndex((prev) => (prev + 1) % EJAAN_MATERI.length);
       }, 2000);
     } else {
       setFeedback(false);
-      speechService.speak("Hampir tepat, coba lagi ya!");
+      speechService.speak("Coba lagi ya!");
       setTimeout(() => setFeedback(null), 1500);
     }
   };
@@ -50,36 +50,39 @@ export default function MembacaKataPage() {
       
       <header className="w-full flex justify-between items-center z-10 mb-8">
         <Link href="/bahasa">
-          <Button variant="outline" size="icon" className="w-12 h-12 md:w-14 md:h-14 rounded-full border-[5px] border-white bg-white/80 shadow-md">
-            <ChevronLeft className="text-slate-700 w-6 h-6" />
+          <Button variant="outline" size="icon" className="w-12 h-12 md:w-16 md:h-16 rounded-full border-[6px] border-[#7ED321] bg-white shadow-lg">
+            <ChevronLeft className="text-[#7ED321] w-8 h-8" />
           </Button>
         </Link>
-        <h1 className="text-xl md:text-3xl font-black text-white text-kids-outline uppercase">KATA PINTAR</h1>
+        <h1 className="text-2xl md:text-4xl font-black text-white text-kids-outline uppercase">KATA PINTAR</h1>
         <Link href="/">
-          <Button variant="outline" size="icon" className="w-12 h-12 md:w-14 md:h-14 rounded-full border-[5px] border-white bg-white/80 shadow-md">
-            <Home className="text-slate-700 w-5 h-5" />
+          <Button variant="outline" size="icon" className="w-12 h-12 md:w-16 md:h-16 rounded-full border-[6px] border-primary bg-white shadow-lg">
+            <Home className="text-primary w-6 h-6" />
           </Button>
         </Link>
       </header>
 
-      <div className="bg-white rounded-[3.5rem] p-8 border-[10px] border-[#7ED321] shadow-2xl w-full max-w-lg flex flex-col items-center gap-8 z-10">
-        <div className="w-full aspect-square max-w-[220px] bg-slate-50 rounded-[2.5rem] border-4 border-dashed border-slate-200 flex items-center justify-center overflow-hidden floating">
-           <span className="text-slate-300 font-black text-2xl uppercase text-center px-4">
-             LIHAT<br />GAMBAR
+      <div className="bg-white rounded-[4rem] p-8 md:p-12 border-[12px] border-[#7ED321] shadow-2xl w-full max-w-xl flex flex-col items-center gap-10 z-10">
+        <div 
+          className="w-full aspect-square max-w-[280px] bg-slate-50 rounded-[3rem] border-[6px] border-dashed border-slate-200 flex items-center justify-center overflow-hidden floating shadow-inner cursor-pointer"
+          onClick={() => speechService.speak(current.kata)}
+        >
+           <span className="text-slate-300 font-black text-4xl uppercase text-center px-6 leading-tight">
+             FOTO<br />{current.kata}
            </span>
         </div>
 
-        <p className="text-2xl md:text-3xl font-black text-slate-800 text-center text-kids-shadow leading-tight">
+        <p className="text-3xl md:text-4xl font-black text-slate-800 text-center text-kids-shadow leading-tight uppercase tracking-tight">
           PILIH TULISAN YANG PAS!
         </p>
 
-        <div className="grid grid-cols-1 gap-4 w-full">
+        <div className="grid grid-cols-1 gap-6 w-full px-2">
           {options.map((opt) => (
             <Button 
               key={opt.id}
               onClick={() => handleSelect(opt)}
-              className={`h-20 text-3xl md:text-4xl font-black rounded-3xl border-[6px] shadow-[0_8px_0_rgba(0,0,0,0.1)] transition-all
-                ${feedback === true && opt.id === current.id ? 'bg-[#7ED321] border-white text-white scale-105 shadow-none translate-y-2' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-white'}
+              className={`h-24 md:h-28 text-4xl md:text-5xl font-black rounded-[2rem] border-[8px] shadow-[0_12px_0_rgba(0,0,0,0.1)] transition-all
+                ${feedback === true && opt.id === current.id ? 'bg-[#7ED321] border-white text-white scale-105 shadow-none translate-y-2' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-white hover:scale-102'}
                 ${feedback === false && opt.id !== current.id ? 'opacity-50' : ''}
               `}
             >
@@ -91,13 +94,13 @@ export default function MembacaKataPage() {
       
       {feedback === true && (
         <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none bg-black/10 backdrop-blur-sm">
-          <CheckCircle2 className="w-48 h-48 text-[#7ED321] animate-bounce" />
+          <CheckCircle2 className="w-48 h-48 md:w-64 md:h-64 text-[#7ED321] animate-bounce" />
         </div>
       )}
       {feedback === false && (
         <div className="fixed bottom-10 z-50">
-           <div className="bg-[#FF5C5C] text-white px-8 py-4 rounded-full font-black text-2xl shadow-xl flex items-center gap-2 animate-shake">
-             <XCircle /> COBA LAGI!
+           <div className="bg-[#FF5C5C] text-white px-10 py-6 rounded-full font-black text-3xl shadow-2xl flex items-center gap-4 animate-shake">
+             <XCircle className="w-10 h-10" /> COBA LAGI!
            </div>
         </div>
       )}
