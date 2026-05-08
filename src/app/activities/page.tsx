@@ -78,13 +78,18 @@ export default function ActivitiesPage() {
               <div className={`${colorClass} rounded-[1.5rem] md:rounded-[2rem] p-3 md:p-4 border-[5px] md:border-[6px] border-white shadow-xl transition-all group-hover:scale-105 active:scale-95 aspect-square relative`}>
                 <div className="bg-white rounded-[1rem] md:rounded-[1.2rem] w-full h-full p-1 relative overflow-hidden border-2 border-black/5">
                     <div className="w-full h-full bg-slate-50 rounded-[0.8rem] border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
-                      {imageData ? (
+                      {imageData && imageData.imageUrl ? (
                         <Image 
                           src={imageData.imageUrl}
                           alt={imageData.description}
                           fill
                           className="object-cover"
-                          data-ai-hint={imageData.imageHint}
+                          onError={(e) => {
+                            // Jika file gambar tidak ditemukan, tampilkan teks placeholder
+                            const target = e.target as HTMLElement;
+                            target.style.display = 'none';
+                            target.parentElement?.insertAdjacentHTML('beforeend', '<span class="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest text-kids-pop">FOTO</span>');
+                          }}
                         />
                       ) : (
                         <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest text-kids-pop">FOTO</span>
