@@ -6,25 +6,23 @@ export default function Home() {
     <main className="min-h-screen flex flex-col items-center justify-center p-4 md:p-6 relative overflow-hidden">
       <div className="bg-pattern" />
       
-      {/* Header with Colorful Text and Strong Outline */}
+      {/* Header with Bright Kids Autism Branding */}
       <div className="flex flex-col items-center mb-6 md:mb-10 mt-4 z-10">
         <h1 className="text-2xl md:text-5xl font-black uppercase tracking-tight text-center leading-none text-kids-outline">
           <div className="flex gap-2 justify-center">
             <span className="text-[#FF5C5C]">B</span>
-            <span className="text-[#FFAE42]">E</span>
-            <span className="text-[#FFD700]">L</span>
-            <span className="text-[#4CD137]">A</span>
-            <span className="text-[#487EB0]">J</span>
-            <span className="text-[#4BCFFA]">A</span>
-            <span className="text-[#A29BFE]">R</span>
+            <span className="text-[#FFAE42]">R</span>
+            <span className="text-[#FFD700]">I</span>
+            <span className="text-[#4CD137]">G</span>
+            <span className="text-[#487EB0]">H</span>
+            <span className="text-[#4BCFFA]">T</span>
           </div>
           <div className="flex gap-2 justify-center mt-2 md:mt-3">
-            <span className="text-[#FF5C5C]">A</span>
-            <span className="text-[#FFAE42]">S</span>
-            <span className="text-[#FFD700]">Y</span>
-            <span className="text-[#4CD137]">I</span>
-            <span className="text-[#487EB0]">K</span>
-            <span className="text-[#4BCFFA]">!</span>
+            <span className="text-[#A29BFE]">K</span>
+            <span className="text-[#FF5C5C]">I</span>
+            <span className="text-[#FFAE42]">D</span>
+            <span className="text-[#FFD700]">S</span>
+            <span className="text-slate-800 ml-2">AUTISM</span>
           </div>
         </h1>
       </div>

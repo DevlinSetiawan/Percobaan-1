@@ -1,6 +1,7 @@
-# Anak Pintar - Aplikasi Edukasi Anak
 
-Aplikasi edukasi interaktif untuk anak-anak menggunakan Next.js, Tailwind CSS, dan Google Genkit untuk fitur suara (Text-to-Speech).
+# Bright Kids Autism - Aplikasi Edukasi Anak
+
+Aplikasi edukasi interaktif untuk anak-anak (khususnya untuk membantu kemandirian dan literasi anak autis) menggunakan Next.js, Tailwind CSS, dan Web Speech API.
 
 ## Cara Menjalankan di Komputer Anda (VS Code)
 
@@ -11,25 +12,20 @@ Aplikasi edukasi interaktif untuk anak-anak menggunakan Next.js, Tailwind CSS, d
     ```bash
     npm install
     ```
-5.  **Setup API Key**:
-    Buat file bernama `.env` di folder utama dan tambahkan kunci API Gemini Anda:
-    ```
-    GEMINI_API_KEY=isi_dengan_api_key_anda
-    ```
-6.  **Jalankan Aplikasi**:
+5.  **Jalankan Aplikasi**:
     Di terminal VS Code, ketik:
     ```bash
     npm run dev
     ```
-7.  **Buka Browser**: Akses `http://localhost:9002`.
+6.  **Buka Browser**: Akses `http://localhost:9002`.
 
 ## Fitur Utama
-- **Visual Menarik**: Desain penuh warna dengan tema *kawaii* yang disukai anak-anak.
-- **Suara Interaktif**: Menggunakan AI (Genkit) untuk membacakan teks setiap aktivitas.
-- **Navigasi Mudah**: Tombol besar dan ikon yang intuitif untuk anak kecil.
+- **Visual Menarik**: Desain penuh warna dengan tema ceria yang disukai anak-anak.
+- **Suara Interaktif**: Menggunakan Web Speech API gratis untuk membacakan teks setiap aktivitas.
+- **Navigasi Mudah**: Tombol besar dan ikon yang intuitif untuk mendukung perkembangan anak.
 
 ## Teknologi
 - **Next.js 15**
 - **Tailwind CSS**
-- **Genkit (AI/TTS)**
 - **Lucide React Icons**
+- **Firebase Firestore (Data Storage)**

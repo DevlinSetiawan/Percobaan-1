@@ -4,8 +4,8 @@ import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
-  title: 'Anak Pintar - Edukasi Anak',
-  description: 'Aplikasi edukasi anak berbasis gambar dan suara',
+  title: 'Bright Kids Autism - Edukasi Anak',
+  description: 'Aplikasi edukasi interaktif untuk anak hebat berbasis gambar dan suara',
 };
 
 export default function RootLayout({
