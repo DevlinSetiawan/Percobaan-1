@@ -3,7 +3,7 @@
 
 import { useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
-import { Home, ChevronLeft, Volume2, CheckCircle2, XCircle } from 'lucide-react';
+import { Home, ChevronLeft, CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { EJAAN_MATERI, EjaanMateri } from '@/lib/bahasa-data';
 import { speechService } from '@/lib/speech-service';
@@ -48,41 +48,41 @@ export default function MembacaKataPage() {
     <main className="min-h-screen flex flex-col items-center p-4 md:p-6 relative overflow-hidden">
       <div className="bg-pattern" />
       
-      <header className="w-full flex justify-between items-center z-10 mb-8">
+      <header className="w-full flex justify-between items-center z-10 mb-6">
         <Link href="/bahasa">
-          <Button variant="outline" size="icon" className="w-12 h-12 md:w-16 md:h-16 rounded-full border-[6px] border-[#7ED321] bg-white shadow-lg">
-            <ChevronLeft className="text-[#7ED321] w-8 h-8" />
+          <Button variant="outline" size="icon" className="w-10 h-10 md:w-14 md:h-14 rounded-full border-[4px] border-[#7ED321] bg-white shadow-lg">
+            <ChevronLeft className="text-[#7ED321] w-6 h-6" />
           </Button>
         </Link>
-        <h1 className="text-2xl md:text-4xl font-black text-white text-kids-outline uppercase">KATA PINTAR</h1>
+        <h1 className="text-xl md:text-2xl font-black text-white text-kids-outline uppercase">KATA PINTAR</h1>
         <Link href="/">
-          <Button variant="outline" size="icon" className="w-12 h-12 md:w-16 md:h-16 rounded-full border-[6px] border-primary bg-white shadow-lg">
-            <Home className="text-primary w-6 h-6" />
+          <Button variant="outline" size="icon" className="w-10 h-10 md:w-14 md:h-14 rounded-full border-[4px] border-primary bg-white shadow-lg">
+            <Home className="text-primary w-5 h-5" />
           </Button>
         </Link>
       </header>
 
-      <div className="bg-white rounded-[4rem] p-8 md:p-12 border-[12px] border-[#7ED321] shadow-2xl w-full max-w-xl flex flex-col items-center gap-10 z-10">
+      <div className="bg-white rounded-[2rem] p-6 md:p-8 border-[8px] border-[#7ED321] shadow-xl w-full max-w-md flex flex-col items-center gap-6 z-10">
         <div 
-          className="w-full aspect-square max-w-[280px] bg-slate-50 rounded-[3rem] border-[6px] border-dashed border-slate-200 flex items-center justify-center overflow-hidden floating shadow-inner cursor-pointer"
+          className="w-full aspect-square max-w-[200px] bg-slate-50 rounded-[2rem] border-[4px] border-dashed border-slate-200 flex items-center justify-center overflow-hidden floating shadow-inner cursor-pointer"
           onClick={() => speechService.speak(current.kata)}
         >
-           <span className="text-slate-300 font-black text-4xl uppercase text-center px-6 leading-tight">
+           <span className="text-slate-300 font-black text-2xl md:text-3xl uppercase text-center px-6 leading-tight">
              FOTO<br />{current.kata}
            </span>
         </div>
 
-        <p className="text-3xl md:text-4xl font-black text-slate-800 text-center text-kids-shadow leading-tight uppercase tracking-tight">
+        <p className="text-xl md:text-2xl font-black text-slate-800 text-center text-kids-shadow uppercase tracking-tight">
           PILIH TULISAN YANG PAS!
         </p>
 
-        <div className="grid grid-cols-1 gap-6 w-full px-2">
+        <div className="grid grid-cols-1 gap-4 w-full px-2">
           {options.map((opt) => (
             <Button 
               key={opt.id}
               onClick={() => handleSelect(opt)}
-              className={`h-24 md:h-28 text-4xl md:text-5xl font-black rounded-[2rem] border-[8px] shadow-[0_12px_0_rgba(0,0,0,0.1)] transition-all
-                ${feedback === true && opt.id === current.id ? 'bg-[#7ED321] border-white text-white scale-105 shadow-none translate-y-2' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-white hover:scale-102'}
+              className={`h-16 md:h-20 text-2xl md:text-3xl font-black rounded-[1.5rem] border-[6px] shadow-[0_8px_0_rgba(0,0,0,0.1)] transition-all
+                ${feedback === true && opt.id === current.id ? 'bg-[#7ED321] border-white text-white scale-105 shadow-none translate-y-1' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-white'}
                 ${feedback === false && opt.id !== current.id ? 'opacity-50' : ''}
               `}
             >
@@ -93,14 +93,14 @@ export default function MembacaKataPage() {
       </div>
       
       {feedback === true && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none bg-black/10 backdrop-blur-sm">
-          <CheckCircle2 className="w-48 h-48 md:w-64 md:h-64 text-[#7ED321] animate-bounce" />
+        <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none bg-black/5 backdrop-blur-sm">
+          <CheckCircle2 className="w-32 h-32 md:w-48 h-48 text-[#7ED321] animate-bounce" />
         </div>
       )}
       {feedback === false && (
         <div className="fixed bottom-10 z-50">
-           <div className="bg-[#FF5C5C] text-white px-10 py-6 rounded-full font-black text-3xl shadow-2xl flex items-center gap-4 animate-shake">
-             <XCircle className="w-10 h-10" /> COBA LAGI!
+           <div className="bg-[#FF5C5C] text-white px-6 py-3 rounded-full font-black text-xl shadow-xl flex items-center gap-3 animate-shake">
+             <XCircle className="w-8 h-8" /> COBA LAGI!
            </div>
         </div>
       )}
