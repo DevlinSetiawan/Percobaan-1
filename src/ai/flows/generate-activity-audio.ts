@@ -1,11 +1,7 @@
 
 'use server';
 /**
- * @fileOverview A Genkit flow for generating child-friendly audio narration from an activity title.
- *
- * - generateActivityAudio - A function that handles the audio generation process.
- * - GenerateActivityAudioInput - The input type for the generateActivityAudio function.
- * - GenerateActivityAudioOutput - The return type for the generateActivityAudio function.
+ * @fileOverview Genkit flow untuk menghasilkan narasi suara yang sangat manusiawi dan ramah anak.
  */
 
 import { ai } from '@/ai/genkit';
@@ -16,13 +12,13 @@ import { Buffer } from 'buffer';
 
 const GenerateActivityAudioInputSchema = z
   .string()
-  .describe('The title of the activity for which to generate audio narration.');
+  .describe('Teks yang akan diubah menjadi suara.');
 export type GenerateActivityAudioInput = z.infer<typeof GenerateActivityAudioInputSchema>;
 
 const GenerateActivityAudioOutputSchema = z.object({
   audioDataUri: z
     .string()
-    .describe('The generated audio narration as a base64 encoded WAV data URI.'),
+    .describe('Data audio dalam format base64 WAV data URI.'),
 });
 export type GenerateActivityAudioOutput = z.infer<typeof GenerateActivityAudioOutputSchema>;
 
@@ -66,10 +62,10 @@ const generateActivityAudioFlow = ai.defineFlow(
     outputSchema: GenerateActivityAudioOutputSchema,
   },
   async (input) => {
-    let retries = 3;
-    let delay = 2000;
+    let retries = 2;
+    let delay = 1500;
 
-    while (retries > 0) {
+    while (retries >= 0) {
       try {
         const { media } = await ai.generate({
           model: googleAI.model('gemini-2.5-flash-preview-tts'),
@@ -77,15 +73,16 @@ const generateActivityAudioFlow = ai.defineFlow(
             responseModalities: ['AUDIO'],
             speechConfig: {
               voiceConfig: {
+                // 'Algenib' memberikan suara yang sangat natural dan ekspresif
                 prebuiltVoiceConfig: { voiceName: 'Algenib' },
               },
             },
           },
-          prompt: `Please say: "${input}"`,
+          prompt: `Gunakan nada suara yang sangat ramah, ceria, dan jelas seperti berbicara dengan anak kecil. Ucapkan: "${input}"`,
         });
 
         if (!media) {
-          throw new Error('No audio media returned from the TTS model.');
+          throw new Error('Gagal mendapatkan media audio.');
         }
 
         const audioBuffer = Buffer.from(
@@ -99,20 +96,15 @@ const generateActivityAudioFlow = ai.defineFlow(
           audioDataUri: 'data:audio/wav;base64,' + wavBase64,
         };
       } catch (error: any) {
-        const errorMessage = error.message || '';
-        // Check for 429 Too Many Requests or quota issues
-        if (errorMessage.includes('429') || errorMessage.includes('RESOURCE_EXHAUSTED') || errorMessage.includes('quota')) {
-          retries--;
-          if (retries === 0) throw error;
-          
-          console.warn(`TTS Quota hit for "${input}", retrying in ${delay}ms... (${retries} retries left)`);
+        if (retries > 0 && (error.message?.includes('429') || error.message?.includes('RESOURCE_EXHAUSTED'))) {
           await new Promise(resolve => setTimeout(resolve, delay));
-          delay *= 2; // Exponential backoff
+          retries--;
+          delay *= 2;
           continue;
         }
         throw error;
       }
     }
-    throw new Error('Failed to generate audio after several retries due to quota limits.');
+    throw new Error('Kuota suara habis, silakan coba lagi nanti.');
   }
 );
