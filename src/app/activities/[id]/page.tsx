@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import AudioPlayerButton from '@/components/AudioPlayerButton';
 import { getActivityById, getNextActivity, getPreviousActivity } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useState } from 'react';
 
 export default function ActivityDetailPage() {
@@ -37,8 +36,6 @@ export default function ActivityDetailPage() {
     speechService.speak(activity.title);
   };
 
-  const imageData = PlaceHolderImages.find(img => img.id === activity.image_path);
-
   return (
     <main className="min-h-screen flex flex-col items-center justify-between p-4 md:p-6 relative overflow-hidden">
       <div className="bg-pattern" />
@@ -61,13 +58,14 @@ export default function ActivityDetailPage() {
         >
           <div className="bg-white rounded-[2rem] md:rounded-[3rem] p-3 md:p-5 w-full h-full border-[6px] md:border-[10px] border-white shadow-2xl flex items-center justify-center overflow-hidden">
              <div className="w-full h-full bg-slate-50 rounded-[1.5rem] md:rounded-[2rem] border-4 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
-                {imageData && imageData.imageUrl && !imageError ? (
+                {activity.image_path && !imageError ? (
                   <Image 
-                    src={imageData.imageUrl}
-                    alt={imageData.description}
+                    src={activity.image_path}
+                    alt={activity.title}
                     fill
                     className="object-cover"
                     onError={() => setImageError(true)}
+                    unoptimized={true}
                   />
                 ) : (
                   <span className="text-slate-300 font-black text-2xl md:text-4xl uppercase tracking-widest text-kids-pop">FOTO</span>

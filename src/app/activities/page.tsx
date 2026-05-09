@@ -5,45 +5,29 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Home, Plus, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { STATIC_ACTIVITIES, Activity } from '@/lib/data';
+import { DAILY_ACTIVITIES, Activity } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useState, useMemo } from 'react';
 import { useCollection, useMemoFirebase, useFirestore } from '@/firebase';
 import { collection } from 'firebase/firestore';
-
-const COLORS = [
-  'bg-[#F8B400]', // Yellow
-  'bg-[#5FB1E8]', // Sky Blue
-  'bg-[#7ED321]', // Green
-  'bg-[#D0021B]', // Red
-  'bg-[#F5A623]', // Orange
-  'bg-[#BD10E0]', // Purple
-  'bg-[#50E3C2]', // Teal
-  'bg-[#4A90E2]', // Blue
-];
 
 export default function ActivitiesPage() {
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
   const db = useFirestore();
   
-  // Mengambil data dari Firestore
   const activitiesQuery = useMemoFirebase(() => collection(db, 'activities_daily'), [db]);
   const { data: dynamicActivities, isLoading } = useCollection<Activity>(activitiesQuery);
 
-  // Menggabungkan data statis dan dinamis
   const allActivities = useMemo(() => {
-    if (!dynamicActivities || dynamicActivities.length === 0) return STATIC_ACTIVITIES;
-    
-    // Gabungkan: data dinamis dari user ditaruh di depan
-    const mappedDynamic = dynamicActivities.map(doc => ({
+    const mappedDynamic = dynamicActivities?.map(doc => ({
       id: doc.id,
       title: doc.title,
       image_path: doc.image_path,
-      quiz_prompt: doc.quiz_prompt || `Di mana gambar ${doc.title}?`
-    }));
+      quiz_prompt: doc.quiz_prompt || `Di mana gambar ${doc.title}?`,
+      color: "#5FB1E8"
+    })) || [];
     
-    return [...mappedDynamic, ...STATIC_ACTIVITIES];
+    return [...mappedDynamic, ...DAILY_ACTIVITIES];
   }, [dynamicActivities]);
 
   const handleActivityClick = (title: string) => {
@@ -109,16 +93,9 @@ export default function ActivitiesPage() {
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-8 w-full max-w-4xl px-4 mb-20 z-10">
-          {allActivities.map((activity, index) => {
-            const colorClass = COLORS[index % COLORS.length];
+          {allActivities.map((activity) => {
             const hasError = imageErrors[activity.id];
             
-            // Cek apakah image_path adalah URL (dari Firebase) atau ID placeholder
-            const isUrl = activity.image_path.startsWith('http') || activity.image_path.startsWith('blob') || activity.image_path.includes('/');
-            const displayImage = isUrl 
-              ? activity.image_path 
-              : PlaceHolderImages.find(img => img.id === activity.image_path)?.imageUrl;
-
             return (
               <Link 
                 key={activity.id} 
@@ -126,17 +103,20 @@ export default function ActivitiesPage() {
                 className="group"
                 onClick={() => handleActivityClick(activity.title)}
               >
-                <div className={`${colorClass} rounded-[1.5rem] md:rounded-[2rem] p-3 md:p-4 border-[5px] md:border-[6px] border-white shadow-xl transition-all group-hover:scale-105 active:scale-95 aspect-square relative`}>
+                <div 
+                  className="rounded-[1.5rem] md:rounded-[2rem] p-3 md:p-4 border-[5px] md:border-[6px] border-white shadow-xl transition-all group-hover:scale-105 active:scale-95 aspect-square relative"
+                  style={{ backgroundColor: activity.color || '#5FB1E8' }}
+                >
                   <div className="bg-white rounded-[1rem] md:rounded-[1.2rem] w-full h-full p-1 relative overflow-hidden border-2 border-black/5">
                       <div className="w-full h-full bg-slate-50 rounded-[0.8rem] border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
-                        {displayImage && !hasError ? (
+                        {activity.image_path && !hasError ? (
                           <Image 
-                            src={displayImage}
+                            src={activity.image_path}
                             alt={activity.title}
                             fill
                             className="object-cover"
                             onError={() => handleImageError(activity.id)}
-                            unoptimized={isUrl} // Penting untuk URL external/firebase
+                            unoptimized={true}
                           />
                         ) : (
                           <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest text-kids-pop">FOTO</span>
