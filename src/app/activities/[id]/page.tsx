@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import AudioPlayerButton from '@/components/AudioPlayerButton';
 import { getActivityById, getNextActivity, getPreviousActivity } from '@/lib/data';
 import { speechService } from '@/lib/speech-service';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function ActivityDetailPage() {
   const params = useParams();
@@ -19,6 +19,10 @@ export default function ActivityDetailPage() {
   const activity = getActivityById(id);
   const nextActivity = getNextActivity(id);
   const prevActivity = getPreviousActivity(id);
+
+  useEffect(() => {
+    setImageError(false);
+  }, [id]);
 
   if (!activity) {
     return (
@@ -35,6 +39,11 @@ export default function ActivityDetailPage() {
   const handlePlaySound = () => {
     speechService.speak(activity.title);
   };
+
+  // Fallback image URL using picsum if local file not found
+  const displayImage = imageError 
+    ? `https://picsum.photos/seed/${activity.title.toLowerCase()}/600/600` 
+    : activity.image_path;
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-between p-4 md:p-6 relative overflow-hidden">
@@ -58,18 +67,15 @@ export default function ActivityDetailPage() {
         >
           <div className="bg-white rounded-[2rem] md:rounded-[3rem] p-3 md:p-5 w-full h-full border-[6px] md:border-[10px] border-white shadow-2xl flex items-center justify-center overflow-hidden">
              <div className="w-full h-full bg-slate-50 rounded-[1.5rem] md:rounded-[2rem] border-4 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
-                {activity.image_path && !imageError ? (
-                  <Image 
-                    src={activity.image_path}
-                    alt={activity.title}
-                    fill
-                    className="object-cover"
-                    onError={() => setImageError(true)}
-                    unoptimized={true}
-                  />
-                ) : (
-                  <span className="text-slate-300 font-black text-2xl md:text-4xl uppercase tracking-widest text-kids-pop">FOTO</span>
-                )}
+                <Image 
+                  src={displayImage}
+                  alt={activity.title}
+                  fill
+                  className="object-cover"
+                  onError={() => setImageError(true)}
+                  unoptimized={true}
+                  data-ai-hint={activity.title.toLowerCase()}
+                />
              </div>
           </div>
         </div>

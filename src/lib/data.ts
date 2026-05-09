@@ -7,6 +7,10 @@ export interface Activity {
   color?: string;
 }
 
+/**
+ * Daftar aktivitas default. 
+ * Jika file di /images/ belum ada, aplikasi akan menampilkan placeholder.
+ */
 export const DAILY_ACTIVITIES: Activity[] = [
   {
     id: "1",
