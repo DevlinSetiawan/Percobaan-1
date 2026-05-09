@@ -19,6 +19,7 @@ export default function ActivitiesPage() {
   const { data: dynamicActivities, isLoading } = useCollection<Activity>(activitiesQuery);
 
   const allActivities = useMemo(() => {
+    // Di sini kita menggabungkan data statis dan dinamis
     const mappedDynamic = dynamicActivities?.map(doc => ({
       id: doc.id,
       title: doc.title,
@@ -27,7 +28,8 @@ export default function ActivitiesPage() {
       color: "#5FB1E8"
     })) || [];
     
-    return [...mappedDynamic, ...DAILY_ACTIVITIES];
+    // Utamakan data statis dari lib/data.ts sesuai permintaan user
+    return [...DAILY_ACTIVITIES, ...mappedDynamic];
   }, [dynamicActivities]);
 
   const handleActivityClick = (title: string) => {
@@ -65,7 +67,7 @@ export default function ActivitiesPage() {
         </div>
         
         <h1 className="text-xl md:text-3xl font-black drop-shadow-md uppercase tracking-tighter text-center flex flex-col md:flex-row justify-center items-center gap-y-2 md:gap-x-8">
-          <div className="flex gap-1 cursor-pointer" onClick={() => speechService.speak("Daily Activity")}>
+          <div className="flex gap-1 cursor-pointer" onClick={() => speechService.speak("Aktivitas Harian")}>
             <span className="text-[#FF5C5C] text-kids-outline">D</span>
             <span className="text-[#FFAE42] text-kids-outline">A</span>
             <span className="text-[#FFD700] text-kids-outline">I</span>
@@ -104,24 +106,26 @@ export default function ActivitiesPage() {
                 onClick={() => handleActivityClick(activity.title)}
               >
                 <div 
-                  className="rounded-[1.5rem] md:rounded-[2rem] p-3 md:p-4 border-[5px] md:border-[6px] border-white shadow-xl transition-all group-hover:scale-105 active:scale-95 aspect-square relative"
+                  className="rounded-[1.5rem] md:rounded-[2rem] p-2 md:p-3 border-[5px] md:border-[6px] border-white shadow-xl transition-all group-hover:scale-105 active:scale-95 aspect-square relative overflow-hidden"
                   style={{ backgroundColor: activity.color || '#5FB1E8' }}
                 >
-                  <div className="bg-white rounded-[1rem] md:rounded-[1.2rem] w-full h-full p-1 relative overflow-hidden border-2 border-black/5">
-                      <div className="w-full h-full bg-slate-50 rounded-[0.8rem] border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
-                        {activity.image_path && !hasError ? (
-                          <Image 
-                            src={activity.image_path}
-                            alt={activity.title}
-                            fill
-                            className="object-cover"
-                            onError={() => handleImageError(activity.id)}
-                            unoptimized={true}
-                          />
-                        ) : (
-                          <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest text-kids-pop">FOTO</span>
-                        )}
+                  <div className="bg-white rounded-[1rem] md:rounded-[1.2rem] w-full h-full relative overflow-hidden">
+                    {activity.image_path && !hasError ? (
+                      <div className="relative w-full h-full">
+                        <Image 
+                          src={activity.image_path}
+                          alt={activity.title}
+                          fill
+                          className="object-cover"
+                          onError={() => handleImageError(activity.id)}
+                          unoptimized={true}
+                        />
                       </div>
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-slate-50 border-2 border-dashed border-slate-200 rounded-[0.8rem]">
+                        <span className="text-slate-300 font-black text-xs md:text-sm uppercase tracking-widest text-kids-pop">FOTO</span>
+                      </div>
+                    )}
                   </div>
                 </div>
                 <p className="mt-2 font-black text-slate-800 text-sm md:text-lg uppercase text-center tracking-tight text-kids-shadow leading-none">

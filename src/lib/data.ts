@@ -73,25 +73,21 @@ export const DAILY_ACTIVITIES: Activity[] = [
   }
 ];
 
-// Alias untuk kompatibilitas dengan komponen yang sudah ada
 export const STATIC_ACTIVITIES = DAILY_ACTIVITIES;
 export const ACTIVITIES = DAILY_ACTIVITIES;
 
-export function getActivityById(id: string, dynamicActivities?: Activity[]) {
-  const source = dynamicActivities && dynamicActivities.length > 0 ? dynamicActivities : ACTIVITIES;
-  return source.find(a => a.id === id);
+export function getActivityById(id: string) {
+  return ACTIVITIES.find(a => a.id === id);
 }
 
-export function getNextActivity(id: string, dynamicActivities?: Activity[]) {
-  const source = dynamicActivities && dynamicActivities.length > 0 ? dynamicActivities : ACTIVITIES;
-  const index = source.findIndex(a => a.id === id);
-  if (index === -1 || index === source.length - 1) return source[0];
-  return source[index + 1];
+export function getNextActivity(id: string) {
+  const index = ACTIVITIES.findIndex(a => a.id === id);
+  if (index === -1 || index === ACTIVITIES.length - 1) return ACTIVITIES[0];
+  return ACTIVITIES[index + 1];
 }
 
-export function getPreviousActivity(id: string, dynamicActivities?: Activity[]) {
-  const source = dynamicActivities && dynamicActivities.length > 0 ? dynamicActivities : ACTIVITIES;
-  const index = source.findIndex(a => a.id === id);
-  if (index === -1 || index === 0) return source[source.length - 1];
-  return source[index - 1];
+export function getPreviousActivity(id: string) {
+  const index = ACTIVITIES.findIndex(a => a.id === id);
+  if (index === -1 || index === 0) return ACTIVITIES[ACTIVITIES.length - 1];
+  return ACTIVITIES[index - 1];
 }
