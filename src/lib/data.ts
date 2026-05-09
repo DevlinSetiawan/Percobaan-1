@@ -73,7 +73,6 @@ export const DAILY_ACTIVITIES: Activity[] = [
   }
 ];
 
-export const STATIC_ACTIVITIES = DAILY_ACTIVITIES;
 export const ACTIVITIES = DAILY_ACTIVITIES;
 
 export function getActivityById(id: string) {

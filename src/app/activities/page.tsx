@@ -19,7 +19,6 @@ export default function ActivitiesPage() {
   const { data: dynamicActivities, isLoading } = useCollection<Activity>(activitiesQuery);
 
   const allActivities = useMemo(() => {
-    // Di sini kita menggabungkan data statis dan dinamis
     const mappedDynamic = dynamicActivities?.map(doc => ({
       id: doc.id,
       title: doc.title,
@@ -28,7 +27,6 @@ export default function ActivitiesPage() {
       color: "#5FB1E8"
     })) || [];
     
-    // Utamakan data statis dari lib/data.ts sesuai permintaan user
     return [...DAILY_ACTIVITIES, ...mappedDynamic];
   }, [dynamicActivities]);
 
@@ -68,20 +66,17 @@ export default function ActivitiesPage() {
         
         <h1 className="text-xl md:text-3xl font-black drop-shadow-md uppercase tracking-tighter text-center flex flex-col md:flex-row justify-center items-center gap-y-2 md:gap-x-8">
           <div className="flex gap-1 cursor-pointer" onClick={() => speechService.speak("Aktivitas Harian")}>
-            <span className="text-[#FF5C5C] text-kids-outline">D</span>
-            <span className="text-[#FFAE42] text-kids-outline">A</span>
+            <span className="text-[#FF5C5C] text-kids-outline">B</span>
+            <span className="text-[#FFAE42] text-kids-outline">R</span>
             <span className="text-[#FFD700] text-kids-outline">I</span>
-            <span className="text-[#4CD137] text-kids-outline">L</span>
-            <span className="text-[#487EB0] text-kids-outline">Y</span>
+            <span className="text-[#4CD137] text-kids-outline">G</span>
+            <span className="text-[#487EB0] text-kids-outline">H</span>
+            <span className="text-[#4BCFFA] text-kids-outline">T</span>
             <span className="mx-1"></span>
-            <span className="text-[#4BCFFA] text-kids-outline">A</span>
-            <span className="text-[#A29BFE] text-kids-outline">C</span>
-            <span className="text-[#FF5C5C] text-kids-outline">T</span>
-            <span className="text-[#FFAE42] text-kids-outline">I</span>
-            <span className="text-[#FFD700] text-kids-outline">V</span>
-            <span className="text-[#4CD137] text-kids-outline">I</span>
-            <span className="text-[#487EB0] text-kids-outline">T</span>
-            <span className="text-[#4BCFFA] text-kids-outline">Y</span>
+            <span className="text-[#A29BFE] text-kids-outline">K</span>
+            <span className="text-[#FF5C5C] text-kids-outline">I</span>
+            <span className="text-[#FFAE42] text-kids-outline">D</span>
+            <span className="text-[#FFD700] text-kids-outline">S</span>
           </div>
         </h1>
         
@@ -119,6 +114,7 @@ export default function ActivitiesPage() {
                           className="object-cover"
                           onError={() => handleImageError(activity.id)}
                           unoptimized={true}
+                          priority={activity.id === "1"}
                         />
                       </div>
                     ) : (
