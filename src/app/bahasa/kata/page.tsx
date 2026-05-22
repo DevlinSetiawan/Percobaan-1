@@ -19,9 +19,12 @@ export default function MembacaKataPage() {
   const current = EJAAN_MATERI[index];
 
   const generateOptions = useCallback(() => {
+    // Ambil semua materi kecuali yang sedang ditanyakan
     const others = EJAAN_MATERI.filter(m => m.id !== current.id);
+    // Acak materi lainnya
     const shuffled = [...others].sort(() => 0.5 - Math.random());
-    const combined = [current, ...shuffled.slice(0, 3)].sort(() => 0.5 - Math.random());
+    // Ambil hanya 1 pengecoh (sehingga total ada 2 pilihan: 1 benar, 1 salah)
+    const combined = [current, ...shuffled.slice(0, 1)].sort(() => 0.5 - Math.random());
     setOptions(combined);
   }, [current]);
 
@@ -90,7 +93,7 @@ export default function MembacaKataPage() {
           MANA GAMBAR YANG PAS?
         </p>
 
-        <div className="grid grid-cols-2 gap-4 w-full px-2">
+        <div className="grid grid-cols-2 gap-6 w-full px-2 max-w-lg">
           {options.map((opt) => {
             const imageData = PlaceHolderImages.find(img => img.id === opt.imageId);
             const isCorrect = feedback === true && opt.id === current.id;
