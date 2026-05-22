@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
@@ -21,9 +20,11 @@ export default function QuizPage() {
   const currentActivity = ACTIVITIES[currentQuestionIndex];
 
   const generateOptions = useCallback(() => {
+    if (!currentActivity) return;
     const others = ACTIVITIES.filter(a => a.id !== currentActivity.id);
     const shuffledOthers = [...others].sort(() => 0.5 - Math.random());
-    const selectedOptions = [currentActivity, ...shuffledOthers.slice(0, 3)];
+    // Hanya ambil 1 pengecoh sehingga total ada 2 pilihan
+    const selectedOptions = [currentActivity, ...shuffledOthers.slice(0, 1)];
     setOptions(selectedOptions.sort(() => 0.5 - Math.random()));
   }, [currentActivity]);
 
@@ -131,36 +132,36 @@ export default function QuizPage() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:gap-8 w-full max-w-3xl z-10 mb-8">
+      <div className="grid grid-cols-2 gap-6 md:gap-10 w-full max-w-2xl z-10 mb-8 px-4">
         {options.map((option) => {
-          const imageData = PlaceHolderImages.find(img => img.id === option.image_path);
+          // Fallback logic for images
+          const isLocalPath = option.image_path.startsWith('/');
+          const displayImage = isLocalPath ? option.image_path : `https://picsum.photos/seed/${option.id}/600/600`;
+
           return (
             <button
               key={option.id}
               onClick={() => handleOptionClick(option)}
               className={`
-                relative bg-white rounded-[2rem] p-3 border-[6px] shadow-lg transition-all active:scale-95 overflow-hidden
+                relative bg-white rounded-[2.5rem] p-3 border-[8px] shadow-lg transition-all active:scale-95 overflow-hidden
                 ${feedback === 'correct' && option.id === currentActivity.id ? 'border-[#7ED321] scale-105' : 'border-white'}
-                ${feedback === 'wrong' && option.id !== currentActivity.id ? 'opacity-50' : 'opacity-100'}
+                ${feedback === 'wrong' && option.id !== currentActivity.id ? 'opacity-40' : 'opacity-100'}
                 hover:border-primary/30
               `}
             >
-              <div className="aspect-square bg-slate-50 rounded-[1.5rem] border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
-                 {imageData ? (
-                   <Image 
-                     src={imageData.imageUrl}
-                     alt={imageData.description}
-                     fill
-                     className="object-cover"
-                     data-ai-hint={imageData.imageHint}
-                   />
-                 ) : (
-                   <span className="text-slate-300 font-black text-xl md:text-2xl uppercase tracking-widest text-kids-pop">FOTO</span>
-                 )}
+              <div className="aspect-square bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200 flex items-center justify-center relative overflow-hidden">
+                 <Image 
+                   src={displayImage}
+                   alt={option.title}
+                   fill
+                   className="object-cover"
+                   unoptimized={isLocalPath}
+                   data-ai-hint={option.title.toLowerCase()}
+                 />
               </div>
               {feedback === 'correct' && option.id === currentActivity.id && (
-                <div className="absolute inset-0 flex items-center justify-center bg-[#7ED321]/20 rounded-[1.5rem]">
-                  <CheckCircle2 className="w-20 h-20 text-[#7ED321]" />
+                <div className="absolute inset-0 flex items-center justify-center bg-[#7ED321]/20 rounded-[2rem] animate-in zoom-in-50">
+                  <CheckCircle2 className="w-24 h-24 text-[#7ED321]" />
                 </div>
               )}
             </button>
